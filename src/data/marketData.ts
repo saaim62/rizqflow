@@ -10,7 +10,7 @@ import {
 import { computeStreakStats } from '@/lib/engine/streakEngine';
 
 /**
- * Generate 30 daily price points ending on 2026-11-27
+ * Generate 30 daily price points ending on 2026-11-30
  * with an exact active streak leading up to the final day.
  */
 function generateStockHistory(
@@ -20,7 +20,7 @@ function generateStockHistory(
 ): PricePoint[] {
   const dates: string[] = [];
   // Must be updated in lockstep with DATA_AS_OF (Forgewarden Gate 2).
-  const baseDate = new Date(2026, 10, 27); // 2026-11-27
+  const baseDate = new Date(2026, 10, 30); // 2026-11-30
 
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(baseDate);
@@ -171,17 +171,17 @@ export const METAL_ASSETS: MetalAsset[] = [
 // here, as of DATA_AS_OF. It is NOT a live feed. When you refresh prices,
 // update DATA_AS_OF and DATA_SOURCES in the same change.
 // ---------------------------------------------------------------------------
-export const DATA_AS_OF = 'Fri 27 Nov 2026 (PSX close) · Gold & silver: Sat 28 Nov 2026 (APSGJA) · Petrol: Rs 312/L, OGRA notification 27 Nov, effective 28–30 Nov 2026';
-export const DATA_AS_OF_SHORT = '28 Nov 2026';
+export const DATA_AS_OF = 'Mon 30 Nov 2026 (PSX close) · Gold & silver: Sat 28 Nov 2026 (APSGJA) · USD/PKR: Fri 27 Nov 2026 (SBP) · Petrol: Rs 312/L, OGRA notification 27 Nov, effective 28–30 Nov 2026';
+export const DATA_AS_OF_SHORT = '30 Nov 2026';
 export const DATA_SOURCES =
-  'PSX data portal (dps.psx.com.pk), danioPSX, smartmoney.pk dividend records, SBP interbank closing rate, OGRA petrol notification (26 Nov 2026, Rs 313/L effective 27 Nov), All Pakistan Sarafa Gems & Jewellers Association · Gold year history: APSGJA via ARY News / Express Tribune / ProPakistani (29 Jan 2026 peak, FY26 closes) and the goldrateshub monthly archive (World Bank mid-month method), retrieved 21 Nov 2026 · Gold & silver Sat 21 Nov 2026 closes (gold Rs 376,336, silver Rs 4,600) per APSGJA via The Nation / ProPakistani / MM News, verified 22 Nov 2026 · PSX Mon 23 Nov 2026 close (KSE-100 177,473.85, +91.28) per Business Recorder / Mettis Global; gold & silver Mon 23 Nov 2026 closes (gold Rs 384,136, silver Rs 4,735) per APSGJA via ARY News / ProPakistani / Aaj, verified 23 Nov 2026 · PSX Tue 24 Nov 2026 close (KSE-100 178,542.28, +1,068.42) per Business Recorder / APP via UrduPoint; gold & silver Tue 24 Nov 2026 closes (gold Rs 385,436, silver Rs 4,687) per APSGJA via Samaa / Bloom Pakistan, verified 24 Nov 2026; USD/PKR SBP M2M revaluation rate Rs 276.47, 24 Nov 2026 · PSX Wed 25 Nov 2026 close (KSE-100 178,121.25, −421.03) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 24 Nov values); USD/PKR SBP M2M revaluation rate Rs 276.46, 25 Nov 2026, per Business Recorder / APP; gold & silver Wed 25 Nov 2026 closes (gold Rs 373,936, −11,500; silver Rs 4,463, −224) per APSGJA via APP/UrduPoint + Daily Pakistan, verified 25 Nov 2026 · petrol Thu 26 Nov 2026 (Rs 314/L, −Rs 4; diesel Rs 348) per OGRA notification 25 Nov 2026 via Express Tribune / Aaj English, verified 25 Nov 2026 · PSX Thu 26 Nov 2026 close (KSE-100 178,060.68, −60.57) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 25 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.45, 26 Nov 2026, per Business Recorder; gold & silver Thu 26 Nov 2026 closes (gold Rs 378,636, +4,700; silver Rs 4,629, +166) per APSGJA via APP/UrduPoint + Aaj, verified 26 Nov 2026 · petrol Fri 27 Nov 2026 (Rs 313/L, −Re 1; diesel Rs 346) per OGRA notification 26 Nov 2026 via Aaj English / Geo / The News, verified 26 Nov 2026 · PSX Fri 27 Nov 2026 close (KSE-100 177,663.89, −396.79) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 26 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.42, 27 Nov 2026, per Business Recorder / ProPakistani; gold & silver Fri 27 Nov 2026 closes (gold Rs 390,136, +11,500; silver Rs 4,906, +277) per APSGJA via Business Recorder + Samaa, verified 27 Nov 2026 · petrol Sat 28 Nov 2026 (Rs 312/L, −Re 1; diesel Rs 346 unchanged) per OGRA notification 27 Nov 2026 via Dawn / Business Recorder / Aaj English, verified 27 Nov 2026 · gold & silver Sat 28 Nov 2026 closes (gold Rs 387,836, −2,300; silver Rs 4,851, −55) per APSGJA via APP/UrduPoint + ARY News + Business Recorder, verified 28 Nov 2026';
+  'PSX data portal (dps.psx.com.pk), danioPSX, smartmoney.pk dividend records, SBP interbank closing rate, OGRA petrol notification (26 Nov 2026, Rs 313/L effective 27 Nov), All Pakistan Sarafa Gems & Jewellers Association · Gold year history: APSGJA via ARY News / Express Tribune / ProPakistani (29 Jan 2026 peak, FY26 closes) and the goldrateshub monthly archive (World Bank mid-month method), retrieved 21 Nov 2026 · Gold & silver Sat 21 Nov 2026 closes (gold Rs 376,336, silver Rs 4,600) per APSGJA via The Nation / ProPakistani / MM News, verified 22 Nov 2026 · PSX Mon 23 Nov 2026 close (KSE-100 177,473.85, +91.28) per Business Recorder / Mettis Global; gold & silver Mon 23 Nov 2026 closes (gold Rs 384,136, silver Rs 4,735) per APSGJA via ARY News / ProPakistani / Aaj, verified 23 Nov 2026 · PSX Tue 24 Nov 2026 close (KSE-100 178,542.28, +1,068.42) per Business Recorder / APP via UrduPoint; gold & silver Tue 24 Nov 2026 closes (gold Rs 385,436, silver Rs 4,687) per APSGJA via Samaa / Bloom Pakistan, verified 24 Nov 2026; USD/PKR SBP M2M revaluation rate Rs 276.47, 24 Nov 2026 · PSX Wed 25 Nov 2026 close (KSE-100 178,121.25, −421.03) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 24 Nov values); USD/PKR SBP M2M revaluation rate Rs 276.46, 25 Nov 2026, per Business Recorder / APP; gold & silver Wed 25 Nov 2026 closes (gold Rs 373,936, −11,500; silver Rs 4,463, −224) per APSGJA via APP/UrduPoint + Daily Pakistan, verified 25 Nov 2026 · petrol Thu 26 Nov 2026 (Rs 314/L, −Rs 4; diesel Rs 348) per OGRA notification 25 Nov 2026 via Express Tribune / Aaj English, verified 25 Nov 2026 · PSX Thu 26 Nov 2026 close (KSE-100 178,060.68, −60.57) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 25 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.45, 26 Nov 2026, per Business Recorder; gold & silver Thu 26 Nov 2026 closes (gold Rs 378,636, +4,700; silver Rs 4,629, +166) per APSGJA via APP/UrduPoint + Aaj, verified 26 Nov 2026 · petrol Fri 27 Nov 2026 (Rs 313/L, −Re 1; diesel Rs 346) per OGRA notification 26 Nov 2026 via Aaj English / Geo / The News, verified 26 Nov 2026 · PSX Fri 27 Nov 2026 close (KSE-100 177,663.89, −396.79) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 26 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.42, 27 Nov 2026, per Business Recorder / ProPakistani; gold & silver Fri 27 Nov 2026 closes (gold Rs 390,136, +11,500; silver Rs 4,906, +277) per APSGJA via Business Recorder + Samaa, verified 27 Nov 2026 · petrol Sat 28 Nov 2026 (Rs 312/L, −Re 1; diesel Rs 346 unchanged) per OGRA notification 27 Nov 2026 via Dawn / Business Recorder / Aaj English, verified 27 Nov 2026 · gold & silver Sat 28 Nov 2026 closes (gold Rs 387,836, −2,300; silver Rs 4,851, −55) per APSGJA via APP/UrduPoint + ARY News + Business Recorder, verified 28 Nov 2026 · PSX Mon 30 Nov 2026 close (KSE-100 176,739.16, −924.74, −0.52%) per APP via UrduPoint / pucho.pk / psxexpert; all 18 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Mon, Nov 30, 3:48 PM"; LDCP matched repo Fri 27 Nov values on the 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP M2M Mon 30 Nov rate not yet published at run time — held at Fri 27 Nov close Rs 276.42; gold & silver Mon 30 Nov APSGJA close not yet reported by ARY/Tribune/ProPakistani/Business Recorder — held at Sat 28 Nov closes (gold Rs 387,836, silver Rs 4,851); board quotes (Rs 398,500 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov close not yet published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21';
 
 export const MARKET_SNAPSHOT = {
-  kse100Index: 177663.89,
-  kse100ChangePts: -396.79,
-  kse100ChangePct: -0.22,
+  kse100Index: 176739.16,
+  kse100ChangePts: -924.74,
+  kse100ChangePct: -0.52,
   usdPkrInterbank: 276.42,
-  petrolPerLitre: 312, // OGRA daily pricing, effective 28 Nov 2026
+  petrolPerLitre: 312, // OGRA daily pricing, effective 28–30 Nov 2026
   goldPerTolaPkr: 387836,
   silverPerTolaPkr: 4851,
 };
@@ -237,7 +237,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'FFC',
     name: 'Fauji Fertilizer Company',
     sector: 'Fertilizer',
-    price: 573.72,
+    price: 575.19,
     dividendYieldPct: 8.7,
     payoutMonths: [3, 6, 9, 12],
     isShariah: true,
@@ -246,14 +246,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Consistent quarterly dividend payer with low debt, guaranteed gas pricing framework, and resilient agricultural demand.',
     beginnerSummary:
       'Pakistan\'s largest urea manufacturer. Generates reliable, steady cash flows and pays chunky quarterly dividends.',
-    targetStreak: 1,
+    targetStreak: 2,
   },
   {
     ticker: 'HUBC',
     name: 'Hub Power Company',
     sector: 'Power Generation',
-    price: 212.01,
-    dividendYieldPct: 9.4,
+    price: 210.53,
+    dividendYieldPct: 9.5,
     payoutMonths: [2, 5, 8, 11],
     isShariah: true,
     grade: 'A',
@@ -261,13 +261,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Largest independent power producer with dollar-indexed base capacity payments and high dividend payout ratio.',
     beginnerSummary:
       'Major electricity supplier with defensive government power contracts. Strong dividend yield distributed across 4 quarters.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'EFERT',
     name: 'Engro Fertilizers',
     sector: 'Fertilizer',
-    price: 221.46,
+    price: 219.58,
     dividendYieldPct: 6.0,
     payoutMonths: [3, 6, 9, 11],
     isShariah: true,
@@ -276,13 +276,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Blue-chip fertilizer player with state-of-the-art plant efficiency and high free cash flow conversion.',
     beginnerSummary:
       'Part of the Engro conglomerate, renowned for paying nearly 100% of net profits out to shareholders as dividends.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'MEBL',
     name: 'Meezan Bank',
     sector: 'Islamic Bank',
-    price: 548.74,
+    price: 547.6,
     dividendYieldPct: 5.6,
     payoutMonths: [2, 5, 8, 10],
     isShariah: true,
@@ -291,13 +291,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Premier Islamic bank in Pakistan with the lowest cost of deposits (CASA > 85%) and robust asset quality.',
     beginnerSummary:
       'The gold standard of Shariah banking in Pakistan. High return on equity and compounding quarterly cash payouts.',
-    targetStreak: -2,
+    targetStreak: -3,
   },
   {
     ticker: 'POL',
     name: 'Pakistan Oilfields',
     sector: 'Oil & Gas Exploration',
-    price: 662.07,
+    price: 662.11,
     dividendYieldPct: 15.1,
     payoutMonths: [1, 9],
     isShariah: true,
@@ -306,13 +306,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Zero debt balance sheet with high cash holdings and direct USD revenue hedge from international oil benchmarks.',
     beginnerSummary:
       'Explores and produces oil and gas. Because it has no debt and earns in dollars, it passes huge chunky payouts directly to investors.',
-    targetStreak: -1,
+    targetStreak: 1,
   },
   {
     ticker: 'OGDC',
     name: 'Oil & Gas Dev Co',
     sector: 'Oil & Gas Exploration',
-    price: 310.02,
+    price: 307.86,
     dividendYieldPct: 6.0,
     payoutMonths: [3, 6, 9, 11],
     isShariah: true,
@@ -321,14 +321,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'State-backed national energy champion holding the largest hydrocarbon reserve base in Pakistan.',
     beginnerSummary:
       'The sovereign energy backbone of Pakistan. Regular quarterly dividends backed by state-owned exploration fields.',
-    targetStreak: -3,
+    targetStreak: -4,
   },
   {
     ticker: 'PPL',
     name: 'Pakistan Petroleum',
     sector: 'Oil & Gas Exploration',
-    price: 222.19,
-    dividendYieldPct: 5.4,
+    price: 218.65,
+    dividendYieldPct: 5.5,
     payoutMonths: [4, 10],
     isShariah: true,
     grade: 'A',
@@ -336,14 +336,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Pioneer of Sui gas field, expanding offshore and frontier exploration with healthy dividend history.',
     beginnerSummary:
       'Key domestic natural gas producer. Pays semi-annual dividends and provides long-term energy resource exposure.',
-    targetStreak: -3,
+    targetStreak: -4,
   },
   {
     ticker: 'BIPL',
     name: 'BankIslami Pakistan',
     sector: 'Islamic Bank',
-    price: 24.61,
-    dividendYieldPct: 11.2,
+    price: 25.01,
+    dividendYieldPct: 11.0,
     payoutMonths: [3, 8],
     isShariah: true,
     grade: 'A',
@@ -351,14 +351,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Rapidly growing Islamic commercial franchise with improving margins and clean loan book.',
     beginnerSummary:
       'Fast-expanding pure Islamic commercial bank offering an affordable share price and attractive dividend distribution.',
-    targetStreak: -1,
+    targetStreak: 1,
   },
   {
     ticker: 'MTL',
     name: 'Millat Tractors',
     sector: 'Auto Assembler',
-    price: 296.27,
-    dividendYieldPct: 7.1,
+    price: 298.57,
+    dividendYieldPct: 7.0,
     payoutMonths: [2, 10],
     isShariah: true,
     grade: 'A',
@@ -366,7 +366,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Dominant 70%+ market share in domestic agricultural tractors with unmatched brand moat and zero debt.',
     beginnerSummary:
       'Builds Massey Ferguson tractors essential to Pakistan\'s farming heartland. Highly cash-generative industrial leader.',
-    targetStreak: -2,
+    targetStreak: 1,
   },
 
   // Conventional Grade A (6 stocks)
@@ -374,7 +374,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'MCB',
     name: 'MCB Bank',
     sector: 'Commercial Bank',
-    price: 405.62,
+    price: 403.27,
     dividendYieldPct: 8.9,
     payoutMonths: [3, 6, 8, 11],
     isShariah: false,
@@ -383,13 +383,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Consistently the most efficient conventional private bank with impeccable capital adequacy and discipline.',
     beginnerSummary:
       'One of the best-managed commercial banks in South Asia, famous for paying 4 solid quarterly dividends year after year.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'UBL',
     name: 'United Bank',
     sector: 'Commercial Bank',
-    price: 427.24,
+    price: 424.43,
     dividendYieldPct: 7.5,
     payoutMonths: [2, 5, 8, 11],
     isShariah: false,
@@ -398,13 +398,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Massive international presence, strong corporate deposit base, and exceptionally generous payout policy.',
     beginnerSummary:
       'Large commercial lender with top-tier dividend payout track record over the last two decades.',
-    targetStreak: -3,
+    targetStreak: -4,
   },
   {
     ticker: 'HBL',
     name: 'Habib Bank',
     sector: 'Commercial Bank',
-    price: 304.12,
+    price: 302.69,
     dividendYieldPct: 7.9,
     payoutMonths: [3, 6, 8, 11],
     isShariah: false,
@@ -413,14 +413,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Largest private banking network in Pakistan with unmatched branch coverage and retail liquidity.',
     beginnerSummary:
       'Pakistan\'s oldest and largest private bank by network size, delivering steady quarterly dividends to shareholders.',
-    targetStreak: 1,
+    targetStreak: -1,
   },
   {
     ticker: 'BAHL',
     name: 'Bank AL Habib',
     sector: 'Commercial Bank',
-    price: 169.89,
-    dividendYieldPct: 8.8,
+    price: 166.43,
+    dividendYieldPct: 9.0,
     payoutMonths: [3, 8],
     isShariah: false,
     grade: 'A',
@@ -428,14 +428,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Conservative trade-finance powerhouse with near-zero non-performing loan ratio and stable earnings.',
     beginnerSummary:
       'Trade finance specialist known for rock-solid risk management and dependable semi-annual cash dividends.',
-    targetStreak: 3,
+    targetStreak: -1,
   },
   {
     ticker: 'BAFL',
     name: 'Bank Alfalah',
     sector: 'Commercial Bank',
-    price: 59.88,
-    dividendYieldPct: 10.0,
+    price: 59.67,
+    dividendYieldPct: 10.1,
     payoutMonths: [3, 8, 10],
     isShariah: false,
     grade: 'A',
@@ -443,14 +443,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Backed by Abu Dhabi Group, aggressive digital banking expansion and rising net interest margins.',
     beginnerSummary:
       'Progressive commercial bank with attractive valuation multiples and frequent interim dividend payouts.',
-    targetStreak: -1,
+    targetStreak: -2,
   },
   {
     ticker: 'INDU',
     name: 'Indus Motor Company',
     sector: 'Auto Assembler',
-    price: 1845.15,
-    dividendYieldPct: 10.8,
+    price: 1830.24,
+    dividendYieldPct: 10.9,
     payoutMonths: [2, 5, 9],
     isShariah: false,
     grade: 'A',
@@ -458,7 +458,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Exclusive manufacturer of Toyota in Pakistan with substantial cash balance and high pricing power.',
     beginnerSummary:
       'Toyota assembler with virtually negative net working capital and consistent payout of surplus treasury income.',
-    targetStreak: -1,
+    targetStreak: -2,
   },
 
   // Grade B & C Yield Traps (3 stocks)
@@ -466,8 +466,8 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'NBP',
     name: 'National Bank of Pakistan',
     sector: 'Commercial Bank',
-    price: 176.85,
-    dividendYieldPct: 19.8,
+    price: 178.16,
+    dividendYieldPct: 19.6,
     payoutMonths: [3],
     isShariah: false,
     grade: 'C',
@@ -477,13 +477,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Extreme 20.2% yield is distorted by a one-off historical pension litigation payout resolution, not repeatable operational dividend earnings.',
     beginnerSummary:
       'State bank showing an alluring 20%+ yield, but this is a classic yield trap fueled by non-recurring legal resolution.',
-    targetStreak: -3,
+    targetStreak: 1,
   },
   {
     ticker: 'KAPCO',
     name: 'Kot Addu Power Company',
     sector: 'Power Generation',
-    price: 27.38,
+    price: 27.28,
     dividendYieldPct: 11.0,
     payoutMonths: [10],
     isShariah: true,
@@ -494,7 +494,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Power Purchase Agreement (PPA) expired / transitioning to competitive market, long-term operational cash flows and capacity payments uncertain.',
     beginnerSummary:
       'Historic high yielder whose multi-decade guaranteed power contract has expired. High current yield carries terminal risk.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'LOTCHEM',

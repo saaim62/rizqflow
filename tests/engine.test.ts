@@ -184,7 +184,7 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // Check specific traps
     const nbp = PSX_STOCKS.find((s) => s.ticker === 'NBP');
     expect(nbp?.grade).toBe('C');
-    expect(nbp?.dividendYieldPct).toBe(19.8); // 27 Nov 2026: DPS 35.00 one-off special / price 176.85
+    expect(nbp?.dividendYieldPct).toBe(19.6); // 30 Nov 2026: DPS 35.00 one-off special / price 178.16
     expect(nbp?.trapWarning).toContain('pension litigation');
 
     const kapco = PSX_STOCKS.find((s) => s.ticker === 'KAPCO');
@@ -197,7 +197,7 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // trailing yield is ~25% — a cyclical PTA-PX peak artifact, not a payout
     // rate. That is a yield trap by definition.
     expect(lotchem?.grade).toBe('C');
-    expect(lotchem?.dividendYieldPct).toBe(25.8); // 27 Nov 2026: DPS 6.50 / price 25.21
+    expect(lotchem?.dividendYieldPct).toBe(25.8); // 30 Nov 2026: DPS 6.50 / price 25.21 (Fri 27 Nov close held; Mon close not yet published on dps.psx.com.pk)
     expect(lotchem?.trapWarning).toContain('PTA-PX');
   });
 
@@ -246,7 +246,7 @@ describe('Dividend Life Planner Engine (src/lib/engine/plannerEngine.ts)', () =>
     const plan = calculateLifePlan(profile);
 
     // Data-driven conventional basket (top-8 grade-A yields, equal weight)
-    // at 27 Nov 2026 prices blends to ~10.36%
+    // at 30 Nov 2026 prices blends to ~10.40%
     expect(plan.blendedGrossYieldPct).toBeGreaterThanOrEqual(10.0);
     expect(plan.blendedGrossYieldPct).toBeLessThanOrEqual(10.8);
 
@@ -655,13 +655,13 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     expect(healedPrevPetrol5.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
   });
 
-  it('returns default Nov 28 2026 Pakistan economic defaults', () => {
+  it('returns default Nov 30 2026 Pakistan economic defaults', () => {
     const rates = getDefaultMarketRates();
-    expect(rates.petrolPricePerLitre).toBe(312); // OGRA notification 27 Nov 2026, effective 28 Nov
+    expect(rates.petrolPricePerLitre).toBe(312); // OGRA notification 27 Nov 2026, effective 28–30 Nov
     expect(rates.goldPerTolaPkr).toBe(387836); // APSGJA Sat 28 Nov 2026 close, verified 28 Nov 2026
     expect(rates.usdToPkr).toBe(276.42); // SBP interbank closing rate, 27 Nov 2026
     expect(rates.gridRatePerKwh).toBe(55);
-    expect(rates.kse100Index).toBe(177664);
+    expect(rates.kse100Index).toBe(176739);
     expect(rates.solarNetMeteringLegacyRate).toBe(26);
     expect(rates.solarNetBilling2026Rate).toBe(11);
   });
