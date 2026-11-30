@@ -659,11 +659,14 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     // The superseded 27 Nov petrol default heals to the new default
     const healedPrevPetrol5 = migrateStaleSeedValues({ petrolPricePerLitre: 313 });
     expect(healedPrevPetrol5.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
+    // The superseded 28–30 Nov petrol default heals to the new default
+    const healedPrevPetrol6 = migrateStaleSeedValues({ petrolPricePerLitre: 312 });
+    expect(healedPrevPetrol6.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
   });
 
   it('returns default Nov 30 2026 Pakistan economic defaults', () => {
     const rates = getDefaultMarketRates();
-    expect(rates.petrolPricePerLitre).toBe(312); // OGRA notification 27 Nov 2026, effective 28–30 Nov
+    expect(rates.petrolPricePerLitre).toBe(310); // OGRA notification 30 Nov 2026, effective 1 Dec 2026
     expect(rates.goldPerTolaPkr).toBe(388836); // APSGJA Mon 30 Nov 2026 close, verified 30 Nov 2026
     expect(rates.usdToPkr).toBe(276.41); // SBP interbank closing rate, 30 Nov 2026
     expect(rates.gridRatePerKwh).toBe(55);
