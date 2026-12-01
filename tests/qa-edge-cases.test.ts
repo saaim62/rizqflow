@@ -1230,7 +1230,7 @@ describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
     const defaults = getDefaultMarketRates();
     expect(defaults.petrolPricePerLitre).toBe(310); // OGRA notification 30 Nov 2026, effective 1 Dec 2026
     expect(defaults.goldPerTolaPkr).toBe(386936); // APSGJA Tue 1 Dec 2026 close, verified 1 Dec 2026
-    expect(defaults.usdToPkr).toBe(276.41); // SBP interbank closing rate, 30 Nov 2026
+    expect(defaults.usdToPkr).toBe(276.40); // SBP interbank closing rate, 1 Dec 2026
     expect(defaults.gridRatePerKwh).toBe(55);
     expect(defaults.kse100Index).toBe(177581);
     expect(defaults.solarNetMeteringLegacyRate).toBe(26);

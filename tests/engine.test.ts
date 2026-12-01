@@ -645,6 +645,9 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     // The superseded 27 Nov USD default heals too
     const healedPrevUsd5 = migrateStaleSeedValues({ usdToPkr: 276.42 });
     expect(healedPrevUsd5.usdToPkr).toBe(DEFAULT_MARKET_RATES.usdToPkr);
+    // The superseded 30 Nov USD default heals too
+    const healedPrevUsd6 = migrateStaleSeedValues({ usdToPkr: 276.41 });
+    expect(healedPrevUsd6.usdToPkr).toBe(DEFAULT_MARKET_RATES.usdToPkr);
     const custom = migrateStaleSeedValues({ petrolPricePerLitre: 330 });
     expect(custom.petrolPricePerLitre).toBe(330);
     // The superseded 21–23 Nov petrol default heals to the new default
@@ -671,7 +674,7 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     const rates = getDefaultMarketRates();
     expect(rates.petrolPricePerLitre).toBe(310); // OGRA notification 30 Nov 2026, effective 1 Dec 2026
     expect(rates.goldPerTolaPkr).toBe(386936); // APSGJA Tue 1 Dec 2026 close, verified 1 Dec 2026
-    expect(rates.usdToPkr).toBe(276.41); // SBP interbank closing rate, 30 Nov 2026
+    expect(rates.usdToPkr).toBe(276.40); // SBP interbank closing rate, 1 Dec 2026
     expect(rates.gridRatePerKwh).toBe(55);
     expect(rates.kse100Index).toBe(177581);
     expect(rates.solarNetMeteringLegacyRate).toBe(26);
