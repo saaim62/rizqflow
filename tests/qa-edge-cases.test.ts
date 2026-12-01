@@ -1226,16 +1226,16 @@ describe('QA Edge Cases: Dip-Buy Strategy Simulator Boundaries', () => {
 });
 
 describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
-  it('verifies exact Nov 30 2026 Pakistan economic defaults benchmark rates', () => {
+  it('verifies exact Dec 1 2026 Pakistan economic defaults benchmark rates', () => {
     const defaults = getDefaultMarketRates();
     expect(defaults.petrolPricePerLitre).toBe(310); // OGRA notification 30 Nov 2026, effective 1 Dec 2026
-    expect(defaults.goldPerTolaPkr).toBe(388836); // APSGJA Mon 30 Nov 2026 close, verified 30 Nov 2026
+    expect(defaults.goldPerTolaPkr).toBe(386936); // APSGJA Tue 1 Dec 2026 close, verified 1 Dec 2026
     expect(defaults.usdToPkr).toBe(276.41); // SBP interbank closing rate, 30 Nov 2026
     expect(defaults.gridRatePerKwh).toBe(55);
-    expect(defaults.kse100Index).toBe(176739);
+    expect(defaults.kse100Index).toBe(177581);
     expect(defaults.solarNetMeteringLegacyRate).toBe(26);
     expect(defaults.solarNetBilling2026Rate).toBe(11);
-    expect(defaults.lastUpdated).toBe('2026-11-30');
+    expect(defaults.lastUpdated).toBe('2026-12-01');
   });
 
   it('applyRatesToProfile cleanly updates economic rates without modifying other profile fields', () => {

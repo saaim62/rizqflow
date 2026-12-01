@@ -97,35 +97,35 @@ describe('Streak Calculation Engine (src/lib/engine/streakEngine.ts)', () => {
 });
 
 describe('Market Data Layer (src/data/marketData.ts)', () => {
-  it('Gold 24k (30-day daily series): rose Rs 1,000 on Nov 30 to Rs 388,836, starting a new winning streak, drawdown ~10.7% from the 30-day-window high Rs 435,636', () => {
+  it('Gold 24k (30-day daily series): fell Rs 1,900 on Dec 1 to Rs 386,936, ending the winning streak, drawdown ~11.2% from the 30-day-window high Rs 435,636', () => {
     const gold = METAL_ASSETS.find((m) => m.id === 'gold-24k');
     expect(gold).toBeDefined();
     if (!gold) return;
 
-    expect(gold.currentPrice).toBe(388836);
+    expect(gold.currentPrice).toBe(386936);
     expect(gold.history.length).toBe(30);
 
     const finalDay = gold.history[gold.history.length - 1];
     const prevDay = gold.history[gold.history.length - 2];
-    expect(finalDay.date).toBe('2026-11-30');
-    expect(finalDay.price).toBe(388836);
-    expect(prevDay.date).toBe('2026-11-28');
-    expect(prevDay.price).toBe(387836);
+    expect(finalDay.date).toBe('2026-12-01');
+    expect(finalDay.price).toBe(386936);
+    expect(prevDay.date).toBe('2026-11-30');
+    expect(prevDay.price).toBe(388836);
 
-    // Rose Rs 1,000 on the final day
-    expect(gold.streak.changeToday).toBe(1000);
+    // Fell Rs 1,900 on the final day
+    expect(gold.streak.changeToday).toBe(-1900);
 
     // High of the 30-day window on Nov 5 at Rs 435,636 (NOT the all-time
     // peak — that is Rs 572,862 on 29 Jan 2026, see the year-history test)
     const peakPoint = gold.history.find((p) => p.date === '2026-11-05');
     expect(peakPoint?.price).toBe(435636);
 
-    // 1-day winning streak (new streak after the Nov 28 dip)
-    expect(gold.streak.currentStreak).toBe(1);
+    // 1-day losing streak (winning streak ended after the Nov 30 rise)
+    expect(gold.streak.currentStreak).toBe(-1);
     expect(gold.streak.isSipDipZone).toBe(false);
 
-    // Drawdown from the 30-day-window high ~10.7%
-    expect(gold.streak.drawdownFromPeakPct).toBeCloseTo(-10.7, 1);
+    // Drawdown from the 30-day-window high ~11.2%
+    expect(gold.streak.drawdownFromPeakPct).toBeCloseTo(-11.2, 1);
   });
 
   it('Gold year history: spans a full year and carries the real all-time peak (Rs 572,862, 29 Jan 2026)', () => {
@@ -147,22 +147,22 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     expect(peak.date).toBe('2026-01-29');
 
     // Final point agrees with the daily series' latest close
-    expect(last.date).toBe('2026-11-30');
-    expect(last.price).toBe(388836);
+    expect(last.date).toBe('2026-12-01');
+    expect(last.price).toBe(386936);
 
-    // True drawdown from the all-time peak: about −32.1%
+    // True drawdown from the all-time peak: about −32.5%
     const drawdown = ((last.price - peak.price) / peak.price) * 100;
-    expect(drawdown).toBeCloseTo(-32.1, 1);
+    expect(drawdown).toBeCloseTo(-32.5, 1);
   });
 
-  it('Silver 24k: Nov 30 close at Rs 4,878, up Rs 27, starting a new winning streak', () => {
+  it('Silver 24k: Dec 1 close at Rs 4,853, down Rs 25, ending the winning streak', () => {
     const silver = METAL_ASSETS.find((m) => m.id === 'silver-24k');
     expect(silver).toBeDefined();
     if (!silver) return;
 
-    expect(silver.currentPrice).toBe(4878);
+    expect(silver.currentPrice).toBe(4853);
     expect(silver.history.length).toBe(30);
-    expect(silver.streak.currentStreak).toBe(1);
+    expect(silver.streak.currentStreak).toBe(-1);
     expect(silver.streak.isSipDipZone).toBe(false);
   });
 
@@ -184,12 +184,12 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // Check specific traps
     const nbp = PSX_STOCKS.find((s) => s.ticker === 'NBP');
     expect(nbp?.grade).toBe('C');
-    expect(nbp?.dividendYieldPct).toBe(19.6); // 30 Nov 2026: DPS 35.00 one-off special / price 178.16
+    expect(nbp?.dividendYieldPct).toBe(19.7); // 1 Dec 2026: DPS 35.00 one-off special / price 178.06
     expect(nbp?.trapWarning).toContain('pension litigation');
 
     const kapco = PSX_STOCKS.find((s) => s.ticker === 'KAPCO');
     expect(kapco?.grade).toBe('C');
-    expect(kapco?.dividendYieldPct).toBe(11.0);
+    expect(kapco?.dividendYieldPct).toBe(10.9); // 1 Dec 2026: DPS 3.00 / price 27.47
     expect(kapco?.trapWarning).toContain('PPA');
 
     const lotchem = PSX_STOCKS.find((s) => s.ticker === 'LOTCHEM');
@@ -197,7 +197,7 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // trailing yield is ~25% — a cyclical PTA-PX peak artifact, not a payout
     // rate. That is a yield trap by definition.
     expect(lotchem?.grade).toBe('C');
-    expect(lotchem?.dividendYieldPct).toBe(25.8); // 30 Nov 2026: DPS 6.50 / price 25.21 (Fri 27 Nov close held; Mon close not yet published on dps.psx.com.pk)
+    expect(lotchem?.dividendYieldPct).toBe(25.8); // 1 Dec 2026: DPS 6.50 / price 25.21 (Fri 27 Nov close held; Mon 30 Nov AND Tue 1 Dec closes not yet published on dps.psx.com.pk)
     expect(lotchem?.trapWarning).toContain('PTA-PX');
   });
 
@@ -246,7 +246,7 @@ describe('Dividend Life Planner Engine (src/lib/engine/plannerEngine.ts)', () =>
     const plan = calculateLifePlan(profile);
 
     // Data-driven conventional basket (top-8 grade-A yields, equal weight)
-    // at 30 Nov 2026 prices blends to ~10.40%
+    // at 1 Dec 2026 prices blends to ~10.40% (INDU 10.9 -> 11.0 and BAFL 10.1 -> 10.0 cancel)
     expect(plan.blendedGrossYieldPct).toBeGreaterThanOrEqual(10.0);
     expect(plan.blendedGrossYieldPct).toBeLessThanOrEqual(10.8);
 
@@ -627,6 +627,9 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     // The superseded 28 Nov gold default heals too
     const healedPrevGold7 = migrateStaleSeedValues({ goldPerTolaPkr: 387836 });
     expect(healedPrevGold7.goldPerTolaPkr).toBe(DEFAULT_MARKET_RATES.goldPerTolaPkr);
+    // The superseded 30 Nov gold default heals to the new default
+    const healedPrevGold8 = migrateStaleSeedValues({ goldPerTolaPkr: 388836 });
+    expect(healedPrevGold8.goldPerTolaPkr).toBe(DEFAULT_MARKET_RATES.goldPerTolaPkr);
     // The superseded 23 Nov USD default heals too
     const healedPrevUsd = migrateStaleSeedValues({ usdToPkr: 276.51 });
     expect(healedPrevUsd.usdToPkr).toBe(DEFAULT_MARKET_RATES.usdToPkr);
@@ -664,13 +667,13 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     expect(healedPrevPetrol6.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
   });
 
-  it('returns default Nov 30 2026 Pakistan economic defaults', () => {
+  it('returns default Dec 1 2026 Pakistan economic defaults', () => {
     const rates = getDefaultMarketRates();
     expect(rates.petrolPricePerLitre).toBe(310); // OGRA notification 30 Nov 2026, effective 1 Dec 2026
-    expect(rates.goldPerTolaPkr).toBe(388836); // APSGJA Mon 30 Nov 2026 close, verified 30 Nov 2026
+    expect(rates.goldPerTolaPkr).toBe(386936); // APSGJA Tue 1 Dec 2026 close, verified 1 Dec 2026
     expect(rates.usdToPkr).toBe(276.41); // SBP interbank closing rate, 30 Nov 2026
     expect(rates.gridRatePerKwh).toBe(55);
-    expect(rates.kse100Index).toBe(176739);
+    expect(rates.kse100Index).toBe(177581);
     expect(rates.solarNetMeteringLegacyRate).toBe(26);
     expect(rates.solarNetBilling2026Rate).toBe(11);
   });
