@@ -6,7 +6,7 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
  * Pakistan economic defaults — seeded reference values as of December 3, 2026 (see DATA_AS_OF in src/data/marketData.ts).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
-  petrolPricePerLitre: 312,
+  petrolPricePerLitre: 311,
   goldPerTolaPkr: 391536,
   usdToPkr: 276.36,
   gridRatePerKwh: 55,
