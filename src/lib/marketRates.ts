@@ -3,17 +3,17 @@ import { MarketRatesConfig, UserProfile } from '@/types';
 const STORAGE_KEY = 'rizqflow_custom_market_rates';
 
 /**
- * Pakistan economic defaults — seeded reference values as of December 3, 2026 (see DATA_AS_OF in src/data/marketData.ts).
+ * Pakistan economic defaults — seeded reference values as of December 4, 2026 (see DATA_AS_OF in src/data/marketData.ts).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
   petrolPricePerLitre: 311,
-  goldPerTolaPkr: 391536,
-  usdToPkr: 276.36,
+  goldPerTolaPkr: 387436,
+  usdToPkr: 276.35,
   gridRatePerKwh: 55,
-  kse100Index: 174243,
+  kse100Index: 173789,
   solarNetMeteringLegacyRate: 26,
   solarNetBilling2026Rate: 11,
-  lastUpdated: '2026-12-03',
+  lastUpdated: '2026-12-04',
 };
 
 // ---------------------------------------------------------------------------
@@ -24,8 +24,8 @@ export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
 // ---------------------------------------------------------------------------
 const STALE_SEED_VALUES: Partial<Record<keyof MarketRatesConfig, number[]>> = {
   petrolPricePerLitre: [265, 322, 319, 318, 314, 313, 312, 310],
-  goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936],
-  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37],
+  goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936, 391536],
+  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36],
 };
 
 export function migrateStaleSeedValues<T extends object>(obj: T): T {

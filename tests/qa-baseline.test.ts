@@ -198,17 +198,19 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
   // (8.63% -> 8.60%) after the 2 Dec yield refresh (FFC 8.7 -> 8.6,
   // EFERT 6.1 -> 6.0, POL 15.1 -> 15.0, MTL 7.0 -> 7.1) — again a
   // data-driven move, no engine code changed.
-  // Re-baselined 3 Dec 2026 (NOTES #71): finalReal +Rs 27, finalNominal
-  // +Rs 64, home shortfall −Rs 607 with the Shariah basket blend
-  // (8.60% -> 8.66%) after the 3 Dec yield refresh (FFC 8.6 -> 8.7,
-  // EFERT 6.0 -> 6.1, MEBL 5.6 -> 5.8, PPL 5.5 -> 5.6, BIPL 11.0 -> 11.1,
-  // MCB 8.9 -> 9.2, UBL 7.6 -> 8.4, HBL 7.9 -> 8.1, BAHL 9.0 -> 9.4,
-  // BAFL 10.0 -> 10.4, INDU 11.0 -> 11.1, NBP 19.8 -> 20.4) — again a
-  // data-driven move, no engine code changed.
+  // Re-baselined 4 Dec 2026 (NOTES #74): finalReal −Rs 32, finalNominal
+  // −Rs 76, home shortfall +Rs 729 with the Shariah basket blend
+  // (8.66% -> 8.59%) after the 4 Dec yield refresh (FFC 8.7 -> 8.6,
+  // HUBC 9.5 -> 9.4, EFERT 6.1 -> 6.0, MEBL 5.8 -> 5.6, PPL 5.6 -> 5.5,
+  // BIPL 11.1 -> 11.0, MCB 9.2 -> 9.1, UBL 8.4 -> 9.3, BAHL 9.4 -> 9.1,
+  // BAFL 10.4 -> 10.2, INDU 11.1 -> 10.9, NBP 20.4 -> 20.2, KAPCO
+  // 11.0 -> 11.1; conventional top-8 blend 10.55% -> 10.50% with UBL
+  // entering and FFC dropping out) — again a data-driven move, no
+  // engine code changed.
   it('planner: exact audited headline outputs for the real fixture', () => {
     const plan = calculateLifePlan(fixture);
-    expect(plan.finalRealTodaysPkr).toBe(11464750);
-    expect(plan.finalNominalWealthPkr).toBe(26731659);
+    expect(plan.finalRealTodaysPkr).toBe(11464718);
+    expect(plan.finalNominalWealthPkr).toBe(26731583);
     expect(plan.safeMonthlyIncome4PctTodaysPkr).toBe(38216);
     expect(plan.emergencyFundTargetPkr).toBe(172648);
     expect(plan.initialMonthlyNetDividendPkr).toBe(0);
@@ -218,6 +220,6 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
     expect(debt.shortfallPkr).toBe(0);
     expect(home.funded).toBe(false);
     expect(home.inflatedCostPkr).toBe(20407334);
-    expect(home.shortfallPkr).toBe(14664309);
+    expect(home.shortfallPkr).toBe(14665038);
   });
 });
