@@ -608,7 +608,7 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     expect(healed.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
     expect(healed.goldPerTolaPkr).toBe(DEFAULT_MARKET_RATES.goldPerTolaPkr);
     expect(healed.usdToPkr).toBe(DEFAULT_MARKET_RATES.usdToPkr);
-    expect(healed.gridRatePerKwh).toBe(55);
+    expect(healed.gridRatePerKwh).toBe(DEFAULT_MARKET_RATES.gridRatePerKwh); // superseded grid default (Rs 55) heals to Rs 56.19 (NEPRA QTA, Dec 2026)
     // The superseded 21 Nov gold default also heals to the new default
     const healedPrevGold = migrateStaleSeedValues({ goldPerTolaPkr: 379836 });
     expect(healedPrevGold.goldPerTolaPkr).toBe(DEFAULT_MARKET_RATES.goldPerTolaPkr);
@@ -700,12 +700,12 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     expect(healedPrevPetrol8.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
   });
 
-  it('returns default Dec 5 2026 Pakistan economic defaults', () => {
+  it('returns default Pakistan economic defaults (Dec 2026)', () => {
     const rates = getDefaultMarketRates();
     expect(rates.petrolPricePerLitre).toBe(313); // OGRA notification 4 Dec 2026, effective 5 Dec 2026
     expect(rates.goldPerTolaPkr).toBe(401936); // APSGJA Sat 5 Dec 2026 close, verified 5 Dec 2026
     expect(rates.usdToPkr).toBe(276.35); // SBP M2M revaluation rate, 4 Dec 2026
-    expect(rates.gridRatePerKwh).toBe(55);
+    expect(rates.gridRatePerKwh).toBe(56.19); // NEPRA QTA +Rs1.19/unit, approved 6 Dec 2026, effective Dec 2026–Feb 2027
     expect(rates.kse100Index).toBe(173789);
     expect(rates.solarNetMeteringLegacyRate).toBe(26);
     expect(rates.solarNetBilling2026Rate).toBe(11);

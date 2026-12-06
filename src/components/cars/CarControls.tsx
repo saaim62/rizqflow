@@ -89,7 +89,7 @@ export function CarControls({ profile, onChange }: CarControlsProps) {
             >
               <div className="flex justify-between items-center">
                 <span>No Solar (Grid Tariff)</span>
-                <span className="font-mono font-bold">Rs 55 / kWh</span>
+                <span className="font-mono font-bold">Rs 56.19 / kWh</span>
               </div>
               <span className="text-[10px] text-zinc-400 block mt-0.5">
                 Standard peak/off-peak grid electricity

@@ -160,9 +160,9 @@ export interface UserProfile {
   usdToPkr: number; // Default 276.35 (stamped 4 Dec 2026)
   goldPerTolaPkr: number; // Default 401936 (stamped 5 Dec 2026)
   petrolPricePerLitre: number; // Default 313 (OGRA, Dec 2026)
-  gridRatePerKwh: number; // Default 55
+  gridRatePerKwh: number; // Default 56.19 (NEPRA QTA +Rs1.19, Dec 2026–Feb 2027)
   solarKw: number;
-  solarTariffMode: SolarTariffMode; // 'net-metering-legacy' (Rs 26) | 'net-billing-2026' (Rs 11) | 'none' (Rs 55)
+  solarTariffMode: SolarTariffMode; // 'net-metering-legacy' (Rs 26) | 'net-billing-2026' (Rs 11) | 'none' (Rs 56.19)
   dailyCommuteKm: number;
   assetBuckets: AssetBucket[];
   lifeGoals: LifeGoal[];

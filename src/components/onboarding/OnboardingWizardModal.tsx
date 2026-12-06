@@ -775,7 +775,7 @@ The plan compares keeping it versus switching, starting from this value.`}
                   >
                     <option value="net-metering-legacy" className="bg-zinc-900">Legacy Net Metering (Rs 26/kWh)</option>
                     <option value="net-billing-2026" className="bg-zinc-900">2026 NEPRA Gross Billing (Rs 11/kWh)</option>
-                    <option value="none" className="bg-zinc-900">Grid Rate (Rs 55/kWh)</option>
+                    <option value="none" className="bg-zinc-900">Grid Rate (Rs 56.19/kWh)</option>
                   </select>
                 </div>
               </div>
