@@ -705,7 +705,7 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
 
   it('returns default Pakistan economic defaults (Dec 2026)', () => {
     const rates = getDefaultMarketRates();
-    expect(rates.petrolPricePerLitre).toBe(313); // OGRA notification 4 Dec 2026, effective 5 Dec 2026
+    expect(rates.petrolPricePerLitre).toBe(315); // OGRA notification 7 Dec 2026, effective 8 Dec 2026
     expect(rates.goldPerTolaPkr).toBe(399336); // APSGJA Mon 7 Dec 2026 close, verified 7 Dec 2026
     expect(rates.usdToPkr).toBe(276.35); // SBP M2M revaluation rate, 4 Dec 2026
     expect(rates.gridRatePerKwh).toBe(56.19); // NEPRA QTA +Rs1.19/unit, approved 6 Dec 2026, effective Dec 2026–Feb 2027
