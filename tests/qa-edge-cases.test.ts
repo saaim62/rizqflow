@@ -1230,7 +1230,7 @@ describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
     const defaults = getDefaultMarketRates();
     expect(defaults.petrolPricePerLitre).toBe(315); // OGRA notification 7 Dec 2026, effective 8 Dec 2026
     expect(defaults.goldPerTolaPkr).toBe(400536); // APSGJA Tue 8 Dec 2026 close, verified 8 Dec 2026
-    expect(defaults.usdToPkr).toBe(276.32); // SBP M2M revaluation rate, 7 Dec 2026
+    expect(defaults.usdToPkr).toBe(276.31); // SBP interbank close, 8 Dec 2026
     expect(defaults.gridRatePerKwh).toBe(56.19); // NEPRA QTA +Rs1.19/unit, approved 6 Dec 2026, effective Dec 2026–Feb 2027
     expect(defaults.kse100Index).toBe(171658);
     expect(defaults.solarNetMeteringLegacyRate).toBe(26);

@@ -10,7 +10,7 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
   petrolPricePerLitre: 315,
   goldPerTolaPkr: 400536,
-  usdToPkr: 276.32,
+  usdToPkr: 276.31,
   gridRatePerKwh: 56.19,
   kse100Index: 171658,
   solarNetMeteringLegacyRate: 26,
@@ -27,7 +27,7 @@ export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
 const STALE_SEED_VALUES: Partial<Record<keyof MarketRatesConfig, number[]>> = {
   petrolPricePerLitre: [265, 322, 319, 318, 314, 313, 312, 310, 311],
   goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936, 391536, 387436, 401936, 399336],
-  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36, 276.35],
+  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36, 276.35, 276.32],
   gridRatePerKwh: [55],
 };
 
