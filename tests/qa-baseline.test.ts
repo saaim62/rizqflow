@@ -217,17 +217,18 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
   // (5.6) drops out; conventional top-8 blend 10.50% -> 10.66%,
   // membership unchanged) — again a data-driven move, no engine code
   // changed.
-  // Re-baselined 8 Dec 2026 (NOTES #80): finalReal +Rs 6, finalNominal
-  // +Rs 12, home shortfall −Rs 121 with the Shariah basket blend
-  // (8.66% -> 8.68%) after the 8 Dec yield refresh (HUBC 9.5 -> 9.4,
-  // OGDC 6.2 -> 6.3, PPL 5.7 -> 5.8, MCB 9.3 -> 9.4, UBL 9.8 -> 9.9,
-  // BAFL 10.5 -> 10.6, NBP 19.9 -> 19.8; Shariah top-8 membership
-  // unchanged; conventional top-8 blend 10.66% -> 10.69%, membership
-  // unchanged) — again a data-driven move, no engine code changed.
+  // Re-baselined 9 Dec 2026 (NOTES #82): finalReal +Rs 5, finalNominal
+  // +Rs 13, home shortfall −Rs 121 with the Shariah basket blend
+  // (8.68% -> 8.69%) after the 9 Dec yield refresh (FFC 8.7 -> 8.6,
+  // HUBC 9.4 -> 9.5, POL 15.0 -> 15.1, MCB 9.4 -> 9.2, UBL 9.9 -> 10.0,
+  // HBL 8.3 -> 8.2, BAHL 9.2 -> 9.1, BAFL 10.6 -> 10.5; Shariah top-8
+  // membership unchanged; conventional top-8 blend 10.69% -> 10.68%,
+  // membership unchanged) — again a data-driven move, no engine code
+  // changed.
   it('planner: exact audited headline outputs for the real fixture', () => {
     const plan = calculateLifePlan(fixture);
-    expect(plan.finalRealTodaysPkr).toBe(11464756);
-    expect(plan.finalNominalWealthPkr).toBe(26731671);
+    expect(plan.finalRealTodaysPkr).toBe(11464761);
+    expect(plan.finalNominalWealthPkr).toBe(26731684);
     expect(plan.safeMonthlyIncome4PctTodaysPkr).toBe(38216);
     expect(plan.emergencyFundTargetPkr).toBe(172648);
     expect(plan.initialMonthlyNetDividendPkr).toBe(0);
@@ -237,6 +238,6 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
     expect(debt.shortfallPkr).toBe(0);
     expect(home.funded).toBe(false);
     expect(home.inflatedCostPkr).toBe(20407334);
-    expect(home.shortfallPkr).toBe(14664188);
+    expect(home.shortfallPkr).toBe(14664067);
   });
 });

@@ -144,7 +144,7 @@ describe('QA Edge Cases: Boundary & Extreme Financial Inputs', () => {
     expect(plan.initialMonthlyNetDividendPkr).toBe(0);
 
     // Year 1: contributions arrive monthly, so they earn on average half
-    // a year of dividends: base = 0.5 x Rs 1,200,000 at the 8.68%
+    // a year of dividends: base = 0.5 x Rs 1,200,000 at the 8.69%
     // data-driven Shariah yield, 85% net -> ~Rs 44k (NOTES #21; the old
     // engine credited a full year on money not yet invested)
     const year1 = plan.timeline[0];
@@ -166,7 +166,7 @@ describe('QA Edge Cases: Boundary & Extreme Financial Inputs', () => {
 
     const plan = calculateLifePlan(profile);
 
-    // Gross monthly dividend on Rs 10 Cr @ 8.68% blended yield
+    // Gross monthly dividend on Rs 10 Cr @ 8.69% blended yield
     // (data-driven Shariah basket at 20 Nov 2026 prices; this fixture has
     // no asset buckets, so the full lump is the PSX sleeve) is ~Rs 723k/mo
     expect(plan.initialMonthlyGrossDividendPkr).toBeGreaterThan(700000);
@@ -535,7 +535,7 @@ describe('QA Edge Cases: Expense Waterfall Mechanics', () => {
     const plan = calculateLifePlan(profile);
     const netDiv = plan.initialMonthlyNetDividendPkr;
 
-    // Net dividend: Rs 43 lac at the 8.68% data-driven Shariah yield,
+    // Net dividend: Rs 43 lac at the 8.69% data-driven Shariah yield,
     // 85% net -> ~Rs 26.4k/mo at 20 Nov 2026 yields
     expect(netDiv).toBeGreaterThanOrEqual(25000);
     expect(netDiv).toBeLessThanOrEqual(28000);
@@ -1228,14 +1228,14 @@ describe('QA Edge Cases: Dip-Buy Strategy Simulator Boundaries', () => {
 describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
   it('verifies exact Dec 2026 Pakistan economic defaults benchmark rates', () => {
     const defaults = getDefaultMarketRates();
-    expect(defaults.petrolPricePerLitre).toBe(315); // OGRA notification 7 Dec 2026, effective 8 Dec 2026
-    expect(defaults.goldPerTolaPkr).toBe(400536); // APSGJA Tue 8 Dec 2026 close, verified 8 Dec 2026
+    expect(defaults.petrolPricePerLitre).toBe(315); // OGRA notification 8 Dec 2026, effective 9 Dec 2026
+    expect(defaults.goldPerTolaPkr).toBe(398436); // APSGJA Wed 9 Dec 2026 close, verified 9 Dec 2026
     expect(defaults.usdToPkr).toBe(276.31); // SBP interbank close, 8 Dec 2026
     expect(defaults.gridRatePerKwh).toBe(56.19); // NEPRA QTA +Rs1.19/unit, approved 6 Dec 2026, effective Dec 2026–Feb 2027
-    expect(defaults.kse100Index).toBe(171658);
+    expect(defaults.kse100Index).toBe(171935);
     expect(defaults.solarNetMeteringLegacyRate).toBe(26);
     expect(defaults.solarNetBilling2026Rate).toBe(11);
-    expect(defaults.lastUpdated).toBe('2026-12-08');
+    expect(defaults.lastUpdated).toBe('2026-12-09');
   });
 
   it('applyRatesToProfile cleanly updates economic rates without modifying other profile fields', () => {
