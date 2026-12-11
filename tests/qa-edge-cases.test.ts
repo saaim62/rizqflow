@@ -1228,7 +1228,7 @@ describe('QA Edge Cases: Dip-Buy Strategy Simulator Boundaries', () => {
 describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
   it('verifies exact Dec 2026 Pakistan economic defaults benchmark rates', () => {
     const defaults = getDefaultMarketRates();
-    expect(defaults.petrolPricePerLitre).toBe(315); // OGRA notification 10 Dec 2026, effective 11 Dec 2026
+    expect(defaults.petrolPricePerLitre).toBe(313); // OGRA notification 11 Dec 2026, effective 12 Dec 2026
     expect(defaults.goldPerTolaPkr).toBe(389136); // APSGJA Fri 11 Dec 2026 close, verified 11 Dec 2026
     expect(defaults.usdToPkr).toBe(276.26); // SBP interbank close, 11 Dec 2026
     expect(defaults.gridRatePerKwh).toBe(56.19); // NEPRA QTA +Rs1.19/unit, approved 6 Dec 2026, effective Dec 2026–Feb 2027

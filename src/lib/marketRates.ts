@@ -8,7 +8,7 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
  * grid tariff 7 Dec 2026).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
-  petrolPricePerLitre: 315,
+  petrolPricePerLitre: 313,
   goldPerTolaPkr: 389136,
   usdToPkr: 276.26,
   gridRatePerKwh: 56.19,
@@ -25,7 +25,7 @@ export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
 // any other value is treated as a deliberate user choice and left untouched.
 // ---------------------------------------------------------------------------
 const STALE_SEED_VALUES: Partial<Record<keyof MarketRatesConfig, number[]>> = {
-  petrolPricePerLitre: [265, 322, 319, 318, 314, 313, 312, 310, 311],
+  petrolPricePerLitre: [265, 322, 319, 318, 314, 313, 312, 310, 311, 315],
   goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936, 391536, 387436, 401936, 399336, 400536, 398436, 400636],
   usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36, 276.35, 276.32, 276.31, 276.30, 276.27],
   gridRatePerKwh: [55],
