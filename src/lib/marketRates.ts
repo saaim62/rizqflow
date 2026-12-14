@@ -8,7 +8,7 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
  * grid tariff 14 Dec 2026).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
-  petrolPricePerLitre: 313,
+  petrolPricePerLitre: 311,
   goldPerTolaPkr: 390936,
   usdToPkr: 276.25,
   gridRatePerKwh: 59.05,
