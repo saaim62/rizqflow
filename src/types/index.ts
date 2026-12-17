@@ -159,7 +159,7 @@ export interface UserProfile {
   opportunityCostReturnPct: number; // Default 10% for car TCO
   usdToPkr: number; // Default 276.20 (stamped 17 Dec 2026)
   goldPerTolaPkr: number; // Default 390236 (stamped 17 Dec 2026)
-  petrolPricePerLitre: number; // Default 306 (OGRA, Dec 2026)
+  petrolPricePerLitre: number; // Default 301 (OGRA, Dec 2026)
   gridRatePerKwh: number; // Default 59.05 (55 + NEPRA QTA Rs1.19 + FFCA Rs2.86, Dec 2026–Feb 2027)
   solarKw: number;
   solarTariffMode: SolarTariffMode; // 'net-metering-legacy' (Rs 26) | 'net-billing-2026' (Rs 11) | 'none' (Rs 59.05)
