@@ -10,7 +10,7 @@ import {
 import { computeStreakStats } from '@/lib/engine/streakEngine';
 
 /**
- * Generate 30 daily price points ending on 2026-12-16
+ * Generate 30 daily price points ending on 2026-12-17
  * with an exact active streak leading up to the final day.
  */
 function generateStockHistory(
@@ -20,7 +20,7 @@ function generateStockHistory(
 ): PricePoint[] {
   const dates: string[] = [];
   // Must be updated in lockstep with DATA_AS_OF (Forgewarden Gate 2).
-  const baseDate = new Date(2026, 11, 16); // 2026-12-16
+  const baseDate = new Date(2026, 11, 17); // 2026-12-17
 
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(baseDate);
@@ -71,7 +71,6 @@ function generateStockHistory(
 // ---------------------------------------------------------------------------
 
 const goldHistory: PricePoint[] = [
-  { date: '2026-11-13', price: 426800 },
   { date: '2026-11-14', price: 421500 },
   { date: '2026-11-15', price: 425000 }, // Prior to 6-day red streak
   { date: '2026-11-16', price: 418200 }, // Down 1
@@ -104,10 +103,10 @@ const goldHistory: PricePoint[] = [
   { date: '2026-12-14', price: 390936 }, // Down 1 (-4,600 today, APSGJA Mon 14 Dec close)
   { date: '2026-12-15', price: 392736 }, // Up 1 (+1,800 today, APSGJA Tue 15 Dec close)
   { date: '2026-12-16', price: 390236 }, // Down 1 (-2,500 today, APSGJA Wed 16 Dec close)
+  { date: '2026-12-17', price: 390236 }, // Unchanged today, APSGJA Thu 17 Dec close
 ];
 
 const silverHistory: PricePoint[] = [
-  { date: '2026-11-13', price: 5210 },
   { date: '2026-11-14', price: 5140 },
   { date: '2026-11-15', price: 5180 },
   { date: '2026-11-16', price: 5120 },
@@ -140,6 +139,7 @@ const silverHistory: PricePoint[] = [
   { date: '2026-12-14', price: 4751 }, // Down 1 (-108 today, APSGJA Mon 14 Dec close)
   { date: '2026-12-15', price: 4751 }, // Unchanged today, APSGJA Tue 15 Dec close
   { date: '2026-12-16', price: 4714 }, // Down 1 (-37 today, APSGJA Wed 16 Dec close)
+  { date: '2026-12-17', price: 4789 }, // Up 1 (+75 today, APSGJA Thu 17 Dec close)
 ];
 
 export const METAL_ASSETS: MetalAsset[] = [
@@ -151,17 +151,17 @@ export const METAL_ASSETS: MetalAsset[] = [
     history: goldHistory,
     streak: computeStreakStats(goldHistory, true),
     insight:
-      'Gold fell Rs 2,500 to Rs 390,236 on Dec 16, now -8.6% off its 30-day high of Rs 426,800 on Nov 13.',
+      'Gold held steady at Rs 390,236 on Dec 17, now -8.2% off its 30-day high of Rs 425,000 on Nov 15.',
   },
   {
     id: 'silver-24k',
     name: '24K Silver (Tola)',
     unit: 'per tola',
-    currentPrice: 4714,
+    currentPrice: 4789,
     history: silverHistory,
     streak: computeStreakStats(silverHistory, true),
     insight:
-      'Silver fell Rs 37 to Rs 4,714/tola on Dec 16.',
+      'Silver rose Rs 75 to Rs 4,789/tola on Dec 17.',
   },
 ];
 
@@ -175,19 +175,19 @@ export const METAL_ASSETS: MetalAsset[] = [
 // here, as of DATA_AS_OF. It is NOT a live feed. When you refresh prices,
 // update DATA_AS_OF and DATA_SOURCES in the same change.
 // ---------------------------------------------------------------------------
-export const DATA_AS_OF = 'Wed 16 Dec 2026 (PSX close) · Gold & silver: Wed 16 Dec 2026 (APSGJA) · USD/PKR: Wed 16 Dec 2026 (SBP interbank close Rs 276.21, −Re 0.01) · Petrol: Rs 306/L, OGRA notification 16 Dec, effective Thu 17 Dec 2026 (diesel Rs 315; no diesel field in the app) · Grid: Rs 59.05/kWh (Rs 55 benchmark + NEPRA QTA Rs1.19 + FFCA Rs2.86/unit), Dec 2026–Feb 2027 billing';
-export const DATA_AS_OF_SHORT = '16 Dec 2026';
+export const DATA_AS_OF = 'Thu 17 Dec 2026 (PSX close) · Gold & silver: Thu 17 Dec 2026 (APSGJA) · USD/PKR: Thu 17 Dec 2026 (SBP interbank close Rs 276.20, −Re 0.01) · Petrol: Rs 306/L, OGRA notification 16 Dec, effective Thu 17 Dec 2026 (diesel Rs 315; no diesel field in the app) · Grid: Rs 59.05/kWh (Rs 55 benchmark + NEPRA QTA Rs1.19 + FFCA Rs2.86/unit), Dec 2026–Feb 2027 billing';
+export const DATA_AS_OF_SHORT = '17 Dec 2026';
 export const DATA_SOURCES =
-  'PSX data portal (dps.psx.com.pk), danioPSX, smartmoney.pk dividend records, SBP interbank closing rate, OGRA petrol notification (26 Nov 2026, Rs 313/L effective 27 Nov), All Pakistan Sarafa Gems & Jewellers Association · Gold year history: APSGJA via ARY News / Express Tribune / ProPakistani (29 Jan 2026 peak, FY26 closes) and the goldrateshub monthly archive (World Bank mid-month method), retrieved 21 Nov 2026 · Gold & silver Sat 21 Nov 2026 closes (gold Rs 376,336, silver Rs 4,600) per APSGJA via The Nation / ProPakistani / MM News, verified 22 Nov 2026 · PSX Mon 23 Nov 2026 close (KSE-100 177,473.85, +91.28) per Business Recorder / Mettis Global; gold & silver Mon 23 Nov 2026 closes (gold Rs 384,136, silver Rs 4,735) per APSGJA via ARY News / ProPakistani / Aaj, verified 23 Nov 2026 · PSX Tue 24 Nov 2026 close (KSE-100 178,542.28, +1,068.42) per Business Recorder / APP via UrduPoint; gold & silver Tue 24 Nov 2026 closes (gold Rs 385,436, silver Rs 4,687) per APSGJA via Samaa / Bloom Pakistan, verified 24 Nov 2026; USD/PKR SBP M2M revaluation rate Rs 276.47, 24 Nov 2026 · PSX Wed 25 Nov 2026 close (KSE-100 178,121.25, −421.03) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 24 Nov values); USD/PKR SBP M2M revaluation rate Rs 276.46, 25 Nov 2026, per Business Recorder / APP; gold & silver Wed 25 Nov 2026 closes (gold Rs 373,936, −11,500; silver Rs 4,463, −224) per APSGJA via APP/UrduPoint + Daily Pakistan, verified 25 Nov 2026 · petrol Thu 26 Nov 2026 (Rs 314/L, −Rs 4; diesel Rs 348) per OGRA notification 25 Nov 2026 via Express Tribune / Aaj English, verified 25 Nov 2026 · PSX Thu 26 Nov 2026 close (KSE-100 178,060.68, −60.57) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 25 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.45, 26 Nov 2026, per Business Recorder; gold & silver Thu 26 Nov 2026 closes (gold Rs 378,636, +4,700; silver Rs 4,629, +166) per APSGJA via APP/UrduPoint + Aaj, verified 26 Nov 2026 · petrol Fri 27 Nov 2026 (Rs 313/L, −Re 1; diesel Rs 346) per OGRA notification 26 Nov 2026 via Aaj English / Geo / The News, verified 26 Nov 2026 · PSX Fri 27 Nov 2026 close (KSE-100 177,663.89, −396.79) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 26 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.42, 27 Nov 2026, per Business Recorder / ProPakistani; gold & silver Fri 27 Nov 2026 closes (gold Rs 390,136, +11,500; silver Rs 4,906, +277) per APSGJA via Business Recorder + Samaa, verified 27 Nov 2026 · petrol Sat 28 Nov 2026 (Rs 312/L, −Re 1; diesel Rs 346 unchanged) per OGRA notification 27 Nov 2026 via Dawn / Business Recorder / Aaj English, verified 27 Nov 2026 · gold & silver Sat 28 Nov 2026 closes (gold Rs 387,836, −2,300; silver Rs 4,851, −55) per APSGJA via APP/UrduPoint + ARY News + Business Recorder, verified 28 Nov 2026 · PSX Mon 30 Nov 2026 close (KSE-100 176,739.16, −924.74, −0.52%) per APP via UrduPoint / pucho.pk / psxexpert; all 18 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Mon, Nov 30, 3:48 PM"; LDCP matched repo Fri 27 Nov values on the 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.41, 30 Nov 2026 (−Re 0.01), per Business Recorder + investify + searchable.pk (SBP M2M snapshot), verified 30 Nov 2026; gold & silver Mon 30 Nov 2026 closes (gold Rs 388,836, +1,000; silver Rs 4,878, +27; 10g gold Rs 333,364; international gold $3,663/oz) per APSGJA via Aaj English / ProPakistani / ARY News / 24NewsHD, verified 30 Nov 2026; board quotes (Rs 398,500 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov close not yet published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 1 Dec 2026 (Rs 310/L, −Rs 2; diesel Rs 341, −Rs 5) per OGRA notification 30 Nov 2026 via Geo News / Dawn / investify (OGRA price publication), verified 1 Dec 2026 · PSX Tue 1 Dec 2026 close (KSE-100 177,581.48, +842.32, +0.48%) per Mettis Global / Business Recorder / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Tue, Dec 1, 3:48 PM"; LDCP matched repo Mon 30 Nov values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (FFC 578.00, HUBC 210.85, EFERT 218.50, MEBL 549.89, POL 663.97, OGDC 308.39, PPL 219.49, HBL 305.00 — intraday snapshots, within Rs 1 of the closes); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Mon 30 Nov SBP interbank close Rs 276.41: the Tue 1 Dec SBP close had not been published by run time (searchable.pk still shows the 30 Nov M2M snapshot; the investify 276.36 figure is its own daily reading, not the SBP-published close — per the #64 precedent a single aggregator is not acted on), a later run may catch it; gold & silver Tue 1 Dec 2026 closes (gold Rs 386,936, −1,900; silver Rs 4,853, −25; 10g gold Rs 331,735, 10g silver Rs 4,160; international gold $3,644/oz) per APSGJA via APP/UrduPoint + Aaj English + Business Recorder + Samaa, verified 1 Dec 2026; board quotes (Rs 397,000 Karachi bullion etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov AND Tue 1 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 1 Dec 2026 unchanged at Rs 310/L (OGRA notification 30 Nov, effective 1 Dec); no notification for 2 Dec had appeared by run time (OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT), a later run may catch it · USD/PKR SBP interbank close Rs 276.40, Tue 1 Dec 2026 (−Re 0.01 vs Mon 30 Nov Rs 276.41), per UrduPoint (Forex Association of Pakistan) + ProPakistani (SBP daily table: 276.4014) + searchable.pk (SBP M2M snapshot, as on 01-Dec-26), verified 1 Dec 2026; the investify 276.36 figure is its own daily reading, not the SBP-published close, per the #64 precedent · petrol Wed 2 Dec 2026 unchanged at Rs 310/L (OGRA notification 1 Dec 2026 via Dawn / Business Recorder / Tribune / Geo, verified 2 Dec 2026) · PSX Wed 2 Dec 2026 close (KSE-100 177,094.88, −486.60, −0.27%) per Business Recorder / Tribune / Mettis Global / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Wed, Dec 2, 2026 3:41–3:49 PM"; LDCP matched repo Tue 1 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.37, 2 Dec 2026 (−Re 0.03), per Business Recorder + ProPakistani (SBP daily table: 276.3708) + Bloom Pakistan, verified 2 Dec 2026; gold & silver Wed 2 Dec 2026 closes (gold Rs 384,936, −2,000; silver Rs 4,838, −15; 10g gold Rs 330,020, 10g silver Rs 4,147; international gold $3,624/oz) per APSGJA via ARY News / The Nation / Business Recorder / MM News, verified 2 Dec 2026; board quotes (Rs 394,800 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec AND Wed 2 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Thu 3 Dec 2026 (Rs 312/L, +Rs 2; diesel Rs 340 unchanged) per OGRA notification 2 Dec 2026 via Dawn / The Pakistan Connect / eklitre.pk (PSO archive), verified 2 Dec 2026 · PSX Thu 3 Dec 2026 close (KSE-100 174,242.79, −2,852.09, −1.61%) per Mettis Global / Dawn / PSX data portal; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Thu, Dec 3, 2026 3:40–3:49 PM"; LDCP matched repo Wed 2 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Wed 2 Dec SBP interbank close Rs 276.37: the Thu 3 Dec SBP close had not been published by run time (searchable.pk still shows the 2 Dec M2M snapshot), a later run may catch it; gold & silver Thu 3 Dec 2026 closes (gold Rs 391,536, +6,600; silver Rs 5,049, +211; 10g gold Rs 335,679, 10g silver Rs 4,328; international gold $3,690/oz, silver $45.71/oz) per APSGJA via Samaa / UrduPoint / PakObserver, verified 3 Dec 2026; board quotes (Rs 397,000 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec AND Thu 3 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · USD/PKR SBP M2M revaluation rate Rs 276.3637, Thu 3 Dec 2026 (−Re 0.01 vs Wed 2 Dec Rs 276.3708), per SBP homepage + investify (276.36) + searchable.pk (SBP rate in its gold conversion), verified 3 Dec 2026 · petrol Fri 4 Dec 2026 (Rs 311/L, −Re 1; diesel Rs 342, +Rs 2) per OGRA notification 3 Dec 2026 via Dawn / 24NewsHD, verified 3 Dec 2026 · PSX Fri 4 Dec 2026 close (KSE-100 173,789.30, −453.49, −0.26%) per PSX data portal (dps.psx.com.pk homepage + all 18 company pages, "As of Fri, Dec 4, 2026 4:40–4:50 PM"; LDCP matched repo Thu 3 Dec values on all 17 current pages); the 173,000.68 history-table figure on pucho.pk and the 173,073.39 reading on ksealert (3:41 PM) are intraday/stale readings superseded by the portal post-close value — the afternoon session rallied from the 172,840.65 midday low; all 17 PSX closes rolled from dps.psx.com.pk (REG price) and cross-checked against the smartmoney.pk dividends table (DPS unchanged: FFC 50.00, HUBC 20.00, EFERT 13.25, MEBL 30.50, POL 100.00, OGDC 18.50, PPL 12.00, BIPL 2.75, MTL 21.00, MCB 36.00 per #55, UBL 32.00, HBL 24.00, BAHL 15.00, BAFL 6.00, INDU 200.00, NBP 35.00, KAPCO 3.00, LOTCHEM 6.50); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL hit its −10% lower circuit for the second straight session (380.97 → 342.87) on the FinCEN/UAE-branches overhang; USD/PKR SBP M2M revaluation rate Rs 276.3531, Fri 4 Dec 2026 (−Re 0.01 vs Thu 3 Dec Rs 276.3637), per SBP homepage + Mettis Global (276.35) + ProPakistani (SBP daily table: 276.3531), verified 4 Dec 2026; the investify 276.14 figure is its own intraday/Global-FX reading, not the SBP-published close, per the #64 precedent; gold & silver Fri 4 Dec 2026 closes (gold Rs 387,436, −4,100; silver Rs 4,821, −228; 10g gold Rs 332,163, 10g silver Rs 4,133; international gold $3,649/oz, silver $43.43/oz) per APSGJA via Samaa / ARY News / ProPakistani / Aaj / Business Recorder, verified 4 Dec 2026; board/intraday quotes (Rs 400,500 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec AND Fri 4 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Fri 4 Dec 2026 unchanged at Rs 311/L (OGRA notification 3 Dec, effective 4 Dec — Geo/Dunya note the rates apply only on 4 Dec); no notification for 5 Dec had appeared by run time (OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT), a later run may catch it · petrol Sat 5 Dec 2026 (Rs 313/L, +Rs 2; diesel Rs 341, −Re 1) per OGRA notification 4 Dec 2026 via Dawn / 24NewsHD, verified 4 Dec 2026 · gold & silver Sat 5 Dec 2026 closes (gold Rs 401,936, +14,500; silver Rs 5,108, +287; 10g gold Rs 344,595, 10g silver Rs 4,379; international gold $3,794/oz, silver $46.30/oz) per APSGJA via Tribune / Samaa / Aaj / UrduPoint / 92 News / MM News / PKRevenue, verified 5 Dec 2026; board/intraday quotes (Rs 403,000–410,000) are NOT the APSGJA close per #56 precedent; PSX/USD/petrol unchanged (Saturday, no trading; OGRA Rs 313/L valid 5–7 Dec) · grid tariff Rs 55 → Rs 56.19/kWh (NEPRA QTA +Rs1.1948/unit for Jul–Sep 2026, approved 6 Dec 2026, Dec 2026–Feb 2027, DISCOs + KE except lifeline/incremental/prepaid) per Business Recorder / ARY News / Arab News / 24NewsHD, verified 7 Dec 2026; the proposed flat Rs3.04/unit forward-looking FCA remains unapproved — not acted on · PSX Mon 7 Dec 2026 close (KSE-100 171,835.65, −1,953.65, −1.12%) per Business Recorder / UrduPoint / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Mon, Dec 7, 2026 3:35–3:49 PM"; LDCP matched repo Fri 4 Dec values on all 17 current pages); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 4.44% (342.87 → 327.66) on the FinCEN/UAE-branches overhang; OGDC −3.33% and PPL −3.82% on the Reko Diq attack; USD/PKR held at the Fri 4 Dec SBP interbank close Rs 276.35: the Mon 7 Dec SBP close had not been published by run time (searchable.pk still shows the 4 Dec M2M snapshot; the Monday close is published after the market closes), a later run may catch it; gold & silver Mon 7 Dec 2026 closes (gold Rs 399,336, −2,600; silver Rs 5,056, −52; 10g gold Rs 342,366, 10g silver Rs 4,334; international gold $3,768/oz) per APSGJA via APP/UrduPoint + Samaa / Daily Pakistan / ARY News, verified 7 Dec 2026; board/intraday quotes (Rs 408,800–410,250) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec AND Mon 7 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Mon 7 Dec 2026 unchanged at Rs 313/L (OGRA notification 4 Dec, effective 5–7 Dec; the next notice lands Monday night ~22:50–23:30 PKT for Tue 8 Dec), a later run may catch it · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · petrol Tue 8 Dec 2026 (Rs 315/L, +Rs 2; diesel Rs 341 unchanged) per OGRA notification 7 Dec 2026 via Dawn / Pakhtun Digital, verified 7 Dec 2026 · PSX Tue 8 Dec 2026 close (KSE-100 171,657.91, −177.74, −0.10%) per Business Recorder / The Financial Daily / UrduPoint / PSX data portal; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Tue, Dec 8, 2026 3:36–3:49 PM"; LDCP matched repo Mon 7 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP M2M revaluation rate Rs 276.32, Mon 7 Dec 2026 (−Re 0.03 vs Fri 4 Dec Rs 276.35), per 92 News + The Nation (Forex Association of Pakistan) + searchable.pk (SBP M2M snapshot, as on 07-Dec-26), verified 8 Dec 2026; the Tue 8 Dec SBP close had not been published by run time (searchable.pk still shows the 7 Dec M2M snapshot), a later run may catch it; gold & silver Tue 8 Dec 2026 closes (gold Rs 400,536, +1,200; silver Rs 5,056, unchanged; 10g gold Rs 343,395; international gold $3,780/oz) per APSGJA via ProPakistani + Daily Pakistan + Pakhtun Digital, verified 8 Dec 2026; board/intraday quotes (Rs 405,191–408,600) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec AND Tue 8 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 8 Dec 2026 unchanged at Rs 315/L (OGRA notification 7 Dec, effective 8 Dec; no notification for 9 Dec had appeared by run time — OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT, so a later run may catch it) · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · USD/PKR SBP interbank close Rs 276.31, Tue 8 Dec 2026 (−Re 0.01 vs Mon 7 Dec Rs 276.32), per Business Recorder + UrduPoint (Forex Association of Pakistan) + Bloom Pakistan, verified 8 Dec 2026; the SBP M2M snapshot still shows the 7 Dec figure at run time — a later run may align it; the checkprice.pk 276.17 figure is a single aggregator, not acted on, per the #64 precedent · PSX Wed 9 Dec 2026 close (KSE-100 171,934.69, +276.78, +0.16%) per PSX data portal (dps.psx.com.pk homepage, data-close 171934.69, 9 Dec 15:50) + Business Recorder + PKRevenue; the pucho.pk 171,942.82 reading is an intraday/stale figure superseded by the portal post-close value; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Wed, Dec 9, 2026 3:35–3:49 PM"; LDCP matched repo Tue 8 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Tue 8 Dec SBP interbank close Rs 276.31: the Wed 9 Dec SBP close had not been published by run time (searchable.pk still shows the 8 Dec M2M snapshot), a later run may catch it; gold & silver Wed 9 Dec 2026 closes (gold Rs 398,436, −2,100; silver Rs 4,974, −82; 10g gold Rs 341,594, 10g silver Rs 4,264; international gold $3,759/oz, −$21; international silver $44.96/oz, −$0.82) per APSGJA via Samaa + UrduPoint + PKRevenue + Aaj, verified 9 Dec 2026; board/intraday quotes (Rs 404,786–409,000) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec AND Wed 9 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Wed 9 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 4 to Rs 337) per OGRA notification 8 Dec 2026 via Business Recorder / Daily Update / PakObserver / Thursday Times, verified 9 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · USD/PKR SBP interbank close Rs 276.30, Wed 9 Dec 2026 (−Re 0.01 vs Tue 8 Dec Rs 276.31), per Business Recorder + UrduPoint (Forex Association of Pakistan) + searchable.pk (SBP M2M snapshot, as on 09-Dec-26), verified 9 Dec 2026; the Finnhub 276.425 / checkprice.pk 276.56 readings are market-mid/aggregator figures, not the SBP-published close, per the #64 precedent · PSX Thu 10 Dec 2026 close (KSE-100 170,560.77, −1,373.92, −0.80%) per PSX data portal (dps.psx.com.pk company pages) + Business Recorder + Mettis Global + PKRevenue; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Thu, Dec 10, 2026 3:42–3:49 PM"; LDCP matched repo Wed 9 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (DPS unchanged; its price column is an intraday snapshot within ~Rs 2 of the closes; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.27, Thu 10 Dec 2026 (−Re 0.03 vs Wed 9 Dec Rs 276.30), per Business Recorder + Mettis Global (276.2710 vs 276.3014), verified 10 Dec 2026; the Finnhub 276.425 / searchable.pk 276.25 readings are market-mid/aggregator figures, not the SBP-published close, per the #64 precedent; gold & silver Thu 10 Dec 2026 closes (gold Rs 400,636, +2,200; silver Rs 5,016, +42; 10g gold Rs 343,480, 10g silver Rs 4,300; international gold $3,781/oz, +$22) per APSGJA via Dunya News + The Nation (UrduPoint/APP wire) + Mettis Global + Daily Pakistan, verified 10 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec, Wed 9 Dec AND Thu 10 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Thu 10 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 2 to Rs 335) per OGRA notification 9 Dec 2026 via Business Recorder / Dunya / HamariWeb, verified 10 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); Thursday is not a NEPRA-check day · PSX Fri 11 Dec 2026 close (KSE-100 170,407.69, −153.08, −0.09%) per PSX data portal (dps.psx.com.pk company pages) + Business Recorder + Mettis Global; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Fri, Dec 11, 2026 4:35–4:49 PM"; LDCP matched repo Thu 10 Dec values on all 17 current pages); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 3.07% (304.33 → 294.99), an 8th straight down session on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.26, Fri 11 Dec 2026 (−Re 0.01 vs Thu 10 Dec Rs 276.27), per Business Recorder, verified 11 Dec 2026; gold & silver Fri 11 Dec 2026 closes (gold Rs 389,136, −11,500; silver Rs 4,769, −247; 10g gold Rs 333,621, 10g silver Rs 4,088; international gold $3,666/oz, −$115; international silver $42.91/oz, −$2.47) per APSGJA via ARY News + Dunya News + ProPakistani + Samaa + Mettis Global, verified 11 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec, Wed 9 Dec, Thu 10 Dec AND Fri 11 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Fri 11 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 3 to Rs 332) per OGRA notification 10 Dec 2026 via Business Recorder, verified 11 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); Friday is not a NEPRA-check day · petrol Sat 12 Dec 2026 Rs 313/L (−Rs 2; diesel cut Rs 4 to Rs 328) per OGRA notification 11 Dec 2026 via Dawn / Dunya News, verified 11 Dec 2026, applicable until Mon 14 Dec · gold & silver Sat 12 Dec 2026 closes (gold Rs 395,536, +6,400; silver Rs 4,859, +90; 10g gold Rs 339,108, 10g silver Rs 4,165; international gold $3,730/oz, +$64) per APSGJA via Samaa + Aaj English + Dunya News + Business Recorder + Bloom Pakistan, verified 12 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; PSX/USD/petrol unchanged (Saturday, no trading; USD/PKR held at Fri 11 Dec SBP interbank close Rs 276.26; OGRA petrol Rs 313/L valid 12–14 Dec) · grid tariff Rs 56.19 → Rs 59.05/kWh (NEPRA forward-looking fuel charges adjustment FFCA +Rs2.86/unit, notified 8 Dec 2026 as S.R.O. 2353(I)/2026, charged on Dec 2026–Feb 2027 bills, on top of the QTA Rs1.1948/unit — total additional ~Rs4.06/unit over base tariff) per Dawn / Business Recorder / Express Tribune, verified 14 Dec 2026 (Monday electricity check); petrol unchanged at Rs 313/L (OGRA notification 11 Dec, effective 12–14 Dec, per Dawn / Dunya News); solar legacy net-metering Rs 26 and 2026 net-billing Rs 11 stand (no reported official change) · PSX Mon 14 Dec 2026 close (KSE-100 170,202.88, −204.81, −0.12%) per PSX data portal (dps.psx.com.pk FFC company page header, Mon Dec 14 3:49 PM) + Business Recorder + Mettis Global; all 17 PSX closes from the smartmoney.pk dividends table (crawled after the close) and spot-verified identical against dps.psx.com.pk (FFC 577.71, LDCP matched repo Fri 11 Dec value), psxterminal (HUBC 210.63, EFERT 219.50), danioPSX (MEBL 540.13) and ksealert (POL 668.03, 3:49 PM quote); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 1.75% (294.99 → 289.83), a 9th straight down session on the FinCEN/UAE-branches overhang; OGDC −2.02% (290.69 → 284.81) led the index lower; USD/PKR SBP interbank close Rs 276.25, Mon 14 Dec 2026 (−Re 0.01 vs Fri 11 Dec Rs 276.26; SBP M2M 276.2542), per Business Recorder + ProPakistani (SBP daily table), verified 14 Dec 2026; gold & silver Mon 14 Dec 2026 closes (gold Rs 390,936, −4,600; silver Rs 4,751, −108; 10g gold Rs 335,164, 10g silver Rs 4,073; international gold $3,684/oz, −$46; international silver $42.73/oz) per APSGJA via Samaa + The Nation + Daily Pakistan + PakObserver, verified 14 Dec 2026; board/intraday quotes (Rs 403,600–406,200 Karachi/Rawalpindi board) are NOT the APSGJA close per #56 precedent; LOTCHEM still absent from the smartmoney.pk dividends table — held at Fri 27 Nov close Rs 25.21 · petrol Mon 14 Dec 2026 unchanged at Rs 313/L (OGRA notification 11 Dec, effective 12–14 Dec, per Dawn / Dunya News); no notification for 15 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (Monday electricity check already applied 14 Dec, NOTES #88: NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); solar legacy net-metering Rs 26 and 2026 net-billing Rs 11 stand (no reported official change) · petrol Tue 15 Dec 2026 (Rs 311/L, −Rs 2; diesel Rs 323, −Rs 5) per OGRA notification Mon 14 Dec 2026 via Dawn + Aaj English + ARY News, verified 14 Dec 2026 · PSX Tue 15 Dec 2026 close (KSE-100 170,163.52, −39.36, −0.02%) per Business Recorder + Mettis Global; all 17 PSX closes from the aistockguru.pk PSX table crawled after the close (each % change reconciles exactly against the repo Mon 14 Dec close; HUBC 209.96 spot-verified identical on NAFA, 15 Dec 3:49 PM); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL rose 0.52% (289.83 → 291.34), ending its 9-session losing streak on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.22, Tue 15 Dec 2026 (−Re 0.03 vs Mon 14 Dec Rs 276.25), per Business Recorder via Bloom Pakistan, verified 15 Dec 2026; gold & silver Tue 15 Dec 2026 closes (gold Rs 392,736, +1,800; silver Rs 4,751, unchanged; 10g gold Rs 336,707; international gold $3,702/oz) per APSGJA via ProPakistani + Dunya News + PakObserver, verified 15 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM still carried at Rs 25.21 (Fri 27 Nov close held — no newer published close) · petrol Tue 15 Dec 2026 unchanged at Rs 311/L (OGRA notification 14 Dec, effective 15 Dec, per Dunya News); no notification for 16 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); Tuesday is not a NEPRA-check day · PSX Wed 16 Dec 2026 close (KSE-100 169,811.19, −352.34, −0.21%) per Business Recorder + Investify; all 17 PSX closes from the smartmoney.pk dividends table crawled after the close (FFC 578.81 spot-verified identical on NAFA, 16 Dec 3:49 PM, LDCP matched repo Tue 15 Dec value; UBL 303.50 and EFERT 222.90 identical on ksealert); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL rose 4.17% (291.34 → 303.50), a second straight up session after its 9-session losing streak on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.21, Wed 16 Dec 2026 (−Re 0.01 vs Tue 15 Dec Rs 276.22; SBP M2M 276.2131), per Business Recorder reporting + SBP mark-to-market table, verified 16 Dec 2026; gold & silver Wed 16 Dec 2026 closes (gold Rs 390,236, −2,500; silver Rs 4,714, −37; 10g gold Rs 334,564, 10g silver Rs 4,041; international gold $3,677/oz, −$25; international silver $42.36/oz, −$0.37) per APSGJA via Samaa + UrduPoint/APP + Mettis Global, verified 16 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM still carried at Rs 25.21 (Fri 27 Nov close held — no newer published close) · petrol Wed 16 Dec 2026 unchanged at Rs 311/L (diesel cut Rs 4 to Rs 319) per OGRA notification 15 Dec 2026 via Dawn + Geo News + Express Tribune, verified 16 Dec 2026; no notification for 17 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); Wednesday is not a NEPRA-check day · petrol Thu 17 Dec 2026 (Rs 306/L, −Rs 5; diesel Rs 315, −Rs 4) per OGRA notification Wed 16 Dec 2026 via Dawn + Geo News + Aaj English + Business Recorder + Express Tribune, verified 16 Dec 2026';
+  'PSX data portal (dps.psx.com.pk), danioPSX, smartmoney.pk dividend records, SBP interbank closing rate, OGRA petrol notification (26 Nov 2026, Rs 313/L effective 27 Nov), All Pakistan Sarafa Gems & Jewellers Association · Gold year history: APSGJA via ARY News / Express Tribune / ProPakistani (29 Jan 2026 peak, FY26 closes) and the goldrateshub monthly archive (World Bank mid-month method), retrieved 21 Nov 2026 · Gold & silver Sat 21 Nov 2026 closes (gold Rs 376,336, silver Rs 4,600) per APSGJA via The Nation / ProPakistani / MM News, verified 22 Nov 2026 · PSX Mon 23 Nov 2026 close (KSE-100 177,473.85, +91.28) per Business Recorder / Mettis Global; gold & silver Mon 23 Nov 2026 closes (gold Rs 384,136, silver Rs 4,735) per APSGJA via ARY News / ProPakistani / Aaj, verified 23 Nov 2026 · PSX Tue 24 Nov 2026 close (KSE-100 178,542.28, +1,068.42) per Business Recorder / APP via UrduPoint; gold & silver Tue 24 Nov 2026 closes (gold Rs 385,436, silver Rs 4,687) per APSGJA via Samaa / Bloom Pakistan, verified 24 Nov 2026; USD/PKR SBP M2M revaluation rate Rs 276.47, 24 Nov 2026 · PSX Wed 25 Nov 2026 close (KSE-100 178,121.25, −421.03) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 24 Nov values); USD/PKR SBP M2M revaluation rate Rs 276.46, 25 Nov 2026, per Business Recorder / APP; gold & silver Wed 25 Nov 2026 closes (gold Rs 373,936, −11,500; silver Rs 4,463, −224) per APSGJA via APP/UrduPoint + Daily Pakistan, verified 25 Nov 2026 · petrol Thu 26 Nov 2026 (Rs 314/L, −Rs 4; diesel Rs 348) per OGRA notification 25 Nov 2026 via Express Tribune / Aaj English, verified 25 Nov 2026 · PSX Thu 26 Nov 2026 close (KSE-100 178,060.68, −60.57) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 25 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.45, 26 Nov 2026, per Business Recorder; gold & silver Thu 26 Nov 2026 closes (gold Rs 378,636, +4,700; silver Rs 4,629, +166) per APSGJA via APP/UrduPoint + Aaj, verified 26 Nov 2026 · petrol Fri 27 Nov 2026 (Rs 313/L, −Re 1; diesel Rs 346) per OGRA notification 26 Nov 2026 via Aaj English / Geo / The News, verified 26 Nov 2026 · PSX Fri 27 Nov 2026 close (KSE-100 177,663.89, −396.79) per Business Recorder / PSX data portal; all 18 PSX closes rolled from dps.psx.com.pk (LDCP column matched 26 Nov values) and cross-checked against the smartmoney.pk dividends table (prices identical); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.42, 27 Nov 2026, per Business Recorder / ProPakistani; gold & silver Fri 27 Nov 2026 closes (gold Rs 390,136, +11,500; silver Rs 4,906, +277) per APSGJA via Business Recorder + Samaa, verified 27 Nov 2026 · petrol Sat 28 Nov 2026 (Rs 312/L, −Re 1; diesel Rs 346 unchanged) per OGRA notification 27 Nov 2026 via Dawn / Business Recorder / Aaj English, verified 27 Nov 2026 · gold & silver Sat 28 Nov 2026 closes (gold Rs 387,836, −2,300; silver Rs 4,851, −55) per APSGJA via APP/UrduPoint + ARY News + Business Recorder, verified 28 Nov 2026 · PSX Mon 30 Nov 2026 close (KSE-100 176,739.16, −924.74, −0.52%) per APP via UrduPoint / pucho.pk / psxexpert; all 18 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Mon, Nov 30, 3:48 PM"; LDCP matched repo Fri 27 Nov values on the 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.41, 30 Nov 2026 (−Re 0.01), per Business Recorder + investify + searchable.pk (SBP M2M snapshot), verified 30 Nov 2026; gold & silver Mon 30 Nov 2026 closes (gold Rs 388,836, +1,000; silver Rs 4,878, +27; 10g gold Rs 333,364; international gold $3,663/oz) per APSGJA via Aaj English / ProPakistani / ARY News / 24NewsHD, verified 30 Nov 2026; board quotes (Rs 398,500 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov close not yet published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 1 Dec 2026 (Rs 310/L, −Rs 2; diesel Rs 341, −Rs 5) per OGRA notification 30 Nov 2026 via Geo News / Dawn / investify (OGRA price publication), verified 1 Dec 2026 · PSX Tue 1 Dec 2026 close (KSE-100 177,581.48, +842.32, +0.48%) per Mettis Global / Business Recorder / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Tue, Dec 1, 3:48 PM"; LDCP matched repo Mon 30 Nov values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (FFC 578.00, HUBC 210.85, EFERT 218.50, MEBL 549.89, POL 663.97, OGDC 308.39, PPL 219.49, HBL 305.00 — intraday snapshots, within Rs 1 of the closes); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Mon 30 Nov SBP interbank close Rs 276.41: the Tue 1 Dec SBP close had not been published by run time (searchable.pk still shows the 30 Nov M2M snapshot; the investify 276.36 figure is its own daily reading, not the SBP-published close — per the #64 precedent a single aggregator is not acted on), a later run may catch it; gold & silver Tue 1 Dec 2026 closes (gold Rs 386,936, −1,900; silver Rs 4,853, −25; 10g gold Rs 331,735, 10g silver Rs 4,160; international gold $3,644/oz) per APSGJA via APP/UrduPoint + Aaj English + Business Recorder + Samaa, verified 1 Dec 2026; board quotes (Rs 397,000 Karachi bullion etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov AND Tue 1 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 1 Dec 2026 unchanged at Rs 310/L (OGRA notification 30 Nov, effective 1 Dec); no notification for 2 Dec had appeared by run time (OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT), a later run may catch it · USD/PKR SBP interbank close Rs 276.40, Tue 1 Dec 2026 (−Re 0.01 vs Mon 30 Nov Rs 276.41), per UrduPoint (Forex Association of Pakistan) + ProPakistani (SBP daily table: 276.4014) + searchable.pk (SBP M2M snapshot, as on 01-Dec-26), verified 1 Dec 2026; the investify 276.36 figure is its own daily reading, not the SBP-published close, per the #64 precedent · petrol Wed 2 Dec 2026 unchanged at Rs 310/L (OGRA notification 1 Dec 2026 via Dawn / Business Recorder / Tribune / Geo, verified 2 Dec 2026) · PSX Wed 2 Dec 2026 close (KSE-100 177,094.88, −486.60, −0.27%) per Business Recorder / Tribune / Mettis Global / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Wed, Dec 2, 2026 3:41–3:49 PM"; LDCP matched repo Tue 1 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.37, 2 Dec 2026 (−Re 0.03), per Business Recorder + ProPakistani (SBP daily table: 276.3708) + Bloom Pakistan, verified 2 Dec 2026; gold & silver Wed 2 Dec 2026 closes (gold Rs 384,936, −2,000; silver Rs 4,838, −15; 10g gold Rs 330,020, 10g silver Rs 4,147; international gold $3,624/oz) per APSGJA via ARY News / The Nation / Business Recorder / MM News, verified 2 Dec 2026; board quotes (Rs 394,800 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec AND Wed 2 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Thu 3 Dec 2026 (Rs 312/L, +Rs 2; diesel Rs 340 unchanged) per OGRA notification 2 Dec 2026 via Dawn / The Pakistan Connect / eklitre.pk (PSO archive), verified 2 Dec 2026 · PSX Thu 3 Dec 2026 close (KSE-100 174,242.79, −2,852.09, −1.61%) per Mettis Global / Dawn / PSX data portal; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Thu, Dec 3, 2026 3:40–3:49 PM"; LDCP matched repo Wed 2 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Wed 2 Dec SBP interbank close Rs 276.37: the Thu 3 Dec SBP close had not been published by run time (searchable.pk still shows the 2 Dec M2M snapshot), a later run may catch it; gold & silver Thu 3 Dec 2026 closes (gold Rs 391,536, +6,600; silver Rs 5,049, +211; 10g gold Rs 335,679, 10g silver Rs 4,328; international gold $3,690/oz, silver $45.71/oz) per APSGJA via Samaa / UrduPoint / PakObserver, verified 3 Dec 2026; board quotes (Rs 397,000 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec AND Thu 3 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · USD/PKR SBP M2M revaluation rate Rs 276.3637, Thu 3 Dec 2026 (−Re 0.01 vs Wed 2 Dec Rs 276.3708), per SBP homepage + investify (276.36) + searchable.pk (SBP rate in its gold conversion), verified 3 Dec 2026 · petrol Fri 4 Dec 2026 (Rs 311/L, −Re 1; diesel Rs 342, +Rs 2) per OGRA notification 3 Dec 2026 via Dawn / 24NewsHD, verified 3 Dec 2026 · PSX Fri 4 Dec 2026 close (KSE-100 173,789.30, −453.49, −0.26%) per PSX data portal (dps.psx.com.pk homepage + all 18 company pages, "As of Fri, Dec 4, 2026 4:40–4:50 PM"; LDCP matched repo Thu 3 Dec values on all 17 current pages); the 173,000.68 history-table figure on pucho.pk and the 173,073.39 reading on ksealert (3:41 PM) are intraday/stale readings superseded by the portal post-close value — the afternoon session rallied from the 172,840.65 midday low; all 17 PSX closes rolled from dps.psx.com.pk (REG price) and cross-checked against the smartmoney.pk dividends table (DPS unchanged: FFC 50.00, HUBC 20.00, EFERT 13.25, MEBL 30.50, POL 100.00, OGDC 18.50, PPL 12.00, BIPL 2.75, MTL 21.00, MCB 36.00 per #55, UBL 32.00, HBL 24.00, BAHL 15.00, BAFL 6.00, INDU 200.00, NBP 35.00, KAPCO 3.00, LOTCHEM 6.50); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL hit its −10% lower circuit for the second straight session (380.97 → 342.87) on the FinCEN/UAE-branches overhang; USD/PKR SBP M2M revaluation rate Rs 276.3531, Fri 4 Dec 2026 (−Re 0.01 vs Thu 3 Dec Rs 276.3637), per SBP homepage + Mettis Global (276.35) + ProPakistani (SBP daily table: 276.3531), verified 4 Dec 2026; the investify 276.14 figure is its own intraday/Global-FX reading, not the SBP-published close, per the #64 precedent; gold & silver Fri 4 Dec 2026 closes (gold Rs 387,436, −4,100; silver Rs 4,821, −228; 10g gold Rs 332,163, 10g silver Rs 4,133; international gold $3,649/oz, silver $43.43/oz) per APSGJA via Samaa / ARY News / ProPakistani / Aaj / Business Recorder, verified 4 Dec 2026; board/intraday quotes (Rs 400,500 Karachi board etc.) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec AND Fri 4 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Fri 4 Dec 2026 unchanged at Rs 311/L (OGRA notification 3 Dec, effective 4 Dec — Geo/Dunya note the rates apply only on 4 Dec); no notification for 5 Dec had appeared by run time (OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT), a later run may catch it · petrol Sat 5 Dec 2026 (Rs 313/L, +Rs 2; diesel Rs 341, −Re 1) per OGRA notification 4 Dec 2026 via Dawn / 24NewsHD, verified 4 Dec 2026 · gold & silver Sat 5 Dec 2026 closes (gold Rs 401,936, +14,500; silver Rs 5,108, +287; 10g gold Rs 344,595, 10g silver Rs 4,379; international gold $3,794/oz, silver $46.30/oz) per APSGJA via Tribune / Samaa / Aaj / UrduPoint / 92 News / MM News / PKRevenue, verified 5 Dec 2026; board/intraday quotes (Rs 403,000–410,000) are NOT the APSGJA close per #56 precedent; PSX/USD/petrol unchanged (Saturday, no trading; OGRA Rs 313/L valid 5–7 Dec) · grid tariff Rs 55 → Rs 56.19/kWh (NEPRA QTA +Rs1.1948/unit for Jul–Sep 2026, approved 6 Dec 2026, Dec 2026–Feb 2027, DISCOs + KE except lifeline/incremental/prepaid) per Business Recorder / ARY News / Arab News / 24NewsHD, verified 7 Dec 2026; the proposed flat Rs3.04/unit forward-looking FCA remains unapproved — not acted on · PSX Mon 7 Dec 2026 close (KSE-100 171,835.65, −1,953.65, −1.12%) per Business Recorder / UrduPoint / pucho.pk; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Mon, Dec 7, 2026 3:35–3:49 PM"; LDCP matched repo Fri 4 Dec values on all 17 current pages); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 4.44% (342.87 → 327.66) on the FinCEN/UAE-branches overhang; OGDC −3.33% and PPL −3.82% on the Reko Diq attack; USD/PKR held at the Fri 4 Dec SBP interbank close Rs 276.35: the Mon 7 Dec SBP close had not been published by run time (searchable.pk still shows the 4 Dec M2M snapshot; the Monday close is published after the market closes), a later run may catch it; gold & silver Mon 7 Dec 2026 closes (gold Rs 399,336, −2,600; silver Rs 5,056, −52; 10g gold Rs 342,366, 10g silver Rs 4,334; international gold $3,768/oz) per APSGJA via APP/UrduPoint + Samaa / Daily Pakistan / ARY News, verified 7 Dec 2026; board/intraday quotes (Rs 408,800–410,250) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec AND Mon 7 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Mon 7 Dec 2026 unchanged at Rs 313/L (OGRA notification 4 Dec, effective 5–7 Dec; the next notice lands Monday night ~22:50–23:30 PKT for Tue 8 Dec), a later run may catch it · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · petrol Tue 8 Dec 2026 (Rs 315/L, +Rs 2; diesel Rs 341 unchanged) per OGRA notification 7 Dec 2026 via Dawn / Pakhtun Digital, verified 7 Dec 2026 · PSX Tue 8 Dec 2026 close (KSE-100 171,657.91, −177.74, −0.10%) per Business Recorder / The Financial Daily / UrduPoint / PSX data portal; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Tue, Dec 8, 2026 3:36–3:49 PM"; LDCP matched repo Mon 7 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP M2M revaluation rate Rs 276.32, Mon 7 Dec 2026 (−Re 0.03 vs Fri 4 Dec Rs 276.35), per 92 News + The Nation (Forex Association of Pakistan) + searchable.pk (SBP M2M snapshot, as on 07-Dec-26), verified 8 Dec 2026; the Tue 8 Dec SBP close had not been published by run time (searchable.pk still shows the 7 Dec M2M snapshot), a later run may catch it; gold & silver Tue 8 Dec 2026 closes (gold Rs 400,536, +1,200; silver Rs 5,056, unchanged; 10g gold Rs 343,395; international gold $3,780/oz) per APSGJA via ProPakistani + Daily Pakistan + Pakhtun Digital, verified 8 Dec 2026; board/intraday quotes (Rs 405,191–408,600) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec AND Tue 8 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Tue 8 Dec 2026 unchanged at Rs 315/L (OGRA notification 7 Dec, effective 8 Dec; no notification for 9 Dec had appeared by run time — OGRA publishes the next-day sheet late evening, ~22:50–23:30 PKT, so a later run may catch it) · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · USD/PKR SBP interbank close Rs 276.31, Tue 8 Dec 2026 (−Re 0.01 vs Mon 7 Dec Rs 276.32), per Business Recorder + UrduPoint (Forex Association of Pakistan) + Bloom Pakistan, verified 8 Dec 2026; the SBP M2M snapshot still shows the 7 Dec figure at run time — a later run may align it; the checkprice.pk 276.17 figure is a single aggregator, not acted on, per the #64 precedent · PSX Wed 9 Dec 2026 close (KSE-100 171,934.69, +276.78, +0.16%) per PSX data portal (dps.psx.com.pk homepage, data-close 171934.69, 9 Dec 15:50) + Business Recorder + PKRevenue; the pucho.pk 171,942.82 reading is an intraday/stale figure superseded by the portal post-close value; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Wed, Dec 9, 2026 3:35–3:49 PM"; LDCP matched repo Tue 8 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (all 17 listed prices identical; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR held at the Tue 8 Dec SBP interbank close Rs 276.31: the Wed 9 Dec SBP close had not been published by run time (searchable.pk still shows the 8 Dec M2M snapshot), a later run may catch it; gold & silver Wed 9 Dec 2026 closes (gold Rs 398,436, −2,100; silver Rs 4,974, −82; 10g gold Rs 341,594, 10g silver Rs 4,264; international gold $3,759/oz, −$21; international silver $44.96/oz, −$0.82) per APSGJA via Samaa + UrduPoint + PKRevenue + Aaj, verified 9 Dec 2026; board/intraday quotes (Rs 404,786–409,000) are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec AND Wed 9 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Wed 9 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 4 to Rs 337) per OGRA notification 8 Dec 2026 via Business Recorder / Daily Update / PakObserver / Thursday Times, verified 9 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); the proposed flat Rs3.04/unit forward-looking FCA was blocked at the 2 Dec NEPRA hearing — no determination issued, no new hearing date — not acted on · USD/PKR SBP interbank close Rs 276.30, Wed 9 Dec 2026 (−Re 0.01 vs Tue 8 Dec Rs 276.31), per Business Recorder + UrduPoint (Forex Association of Pakistan) + searchable.pk (SBP M2M snapshot, as on 09-Dec-26), verified 9 Dec 2026; the Finnhub 276.425 / checkprice.pk 276.56 readings are market-mid/aggregator figures, not the SBP-published close, per the #64 precedent · PSX Thu 10 Dec 2026 close (KSE-100 170,560.77, −1,373.92, −0.80%) per PSX data portal (dps.psx.com.pk company pages) + Business Recorder + Mettis Global + PKRevenue; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Thu, Dec 10, 2026 3:42–3:49 PM"; LDCP matched repo Wed 9 Dec values on all 17 current pages) and cross-checked against the smartmoney.pk dividends table (DPS unchanged; its price column is an intraday snapshot within ~Rs 2 of the closes; LOTCHEM absent from that table); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.27, Thu 10 Dec 2026 (−Re 0.03 vs Wed 9 Dec Rs 276.30), per Business Recorder + Mettis Global (276.2710 vs 276.3014), verified 10 Dec 2026; the Finnhub 276.425 / searchable.pk 276.25 readings are market-mid/aggregator figures, not the SBP-published close, per the #64 precedent; gold & silver Thu 10 Dec 2026 closes (gold Rs 400,636, +2,200; silver Rs 5,016, +42; 10g gold Rs 343,480, 10g silver Rs 4,300; international gold $3,781/oz, +$22) per APSGJA via Dunya News + The Nation (UrduPoint/APP wire) + Mettis Global + Daily Pakistan, verified 10 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec, Wed 9 Dec AND Thu 10 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Thu 10 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 2 to Rs 335) per OGRA notification 9 Dec 2026 via Business Recorder / Dunya / HamariWeb, verified 10 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); Thursday is not a NEPRA-check day · PSX Fri 11 Dec 2026 close (KSE-100 170,407.69, −153.08, −0.09%) per PSX data portal (dps.psx.com.pk company pages) + Business Recorder + Mettis Global; all 17 PSX closes rolled from dps.psx.com.pk (REG price; each page "As of Fri, Dec 11, 2026 4:35–4:49 PM"; LDCP matched repo Thu 10 Dec values on all 17 current pages); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 3.07% (304.33 → 294.99), an 8th straight down session on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.26, Fri 11 Dec 2026 (−Re 0.01 vs Thu 10 Dec Rs 276.27), per Business Recorder, verified 11 Dec 2026; gold & silver Fri 11 Dec 2026 closes (gold Rs 389,136, −11,500; silver Rs 4,769, −247; 10g gold Rs 333,621, 10g silver Rs 4,088; international gold $3,666/oz, −$115; international silver $42.91/oz, −$2.47) per APSGJA via ARY News + Dunya News + ProPakistani + Samaa + Mettis Global, verified 11 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM Mon 30 Nov, Tue 1 Dec, Wed 2 Dec, Thu 3 Dec, Fri 4 Dec, Mon 7 Dec, Tue 8 Dec, Wed 9 Dec, Thu 10 Dec AND Fri 11 Dec closes still not published on dps.psx.com.pk (page still on Fri 27 Nov session) — held at Fri close Rs 25.21 · petrol Fri 11 Dec 2026 unchanged at Rs 315/L (diesel cut Rs 3 to Rs 332) per OGRA notification 10 Dec 2026 via Business Recorder, verified 11 Dec 2026 · grid tariff unchanged at Rs 56.19/kWh (NEPRA QTA Dec 2026–Feb 2027); Friday is not a NEPRA-check day · petrol Sat 12 Dec 2026 Rs 313/L (−Rs 2; diesel cut Rs 4 to Rs 328) per OGRA notification 11 Dec 2026 via Dawn / Dunya News, verified 11 Dec 2026, applicable until Mon 14 Dec · gold & silver Sat 12 Dec 2026 closes (gold Rs 395,536, +6,400; silver Rs 4,859, +90; 10g gold Rs 339,108, 10g silver Rs 4,165; international gold $3,730/oz, +$64) per APSGJA via Samaa + Aaj English + Dunya News + Business Recorder + Bloom Pakistan, verified 12 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; PSX/USD/petrol unchanged (Saturday, no trading; USD/PKR held at Fri 11 Dec SBP interbank close Rs 276.26; OGRA petrol Rs 313/L valid 12–14 Dec) · grid tariff Rs 56.19 → Rs 59.05/kWh (NEPRA forward-looking fuel charges adjustment FFCA +Rs2.86/unit, notified 8 Dec 2026 as S.R.O. 2353(I)/2026, charged on Dec 2026–Feb 2027 bills, on top of the QTA Rs1.1948/unit — total additional ~Rs4.06/unit over base tariff) per Dawn / Business Recorder / Express Tribune, verified 14 Dec 2026 (Monday electricity check); petrol unchanged at Rs 313/L (OGRA notification 11 Dec, effective 12–14 Dec, per Dawn / Dunya News); solar legacy net-metering Rs 26 and 2026 net-billing Rs 11 stand (no reported official change) · PSX Mon 14 Dec 2026 close (KSE-100 170,202.88, −204.81, −0.12%) per PSX data portal (dps.psx.com.pk FFC company page header, Mon Dec 14 3:49 PM) + Business Recorder + Mettis Global; all 17 PSX closes from the smartmoney.pk dividends table (crawled after the close) and spot-verified identical against dps.psx.com.pk (FFC 577.71, LDCP matched repo Fri 11 Dec value), psxterminal (HUBC 210.63, EFERT 219.50), danioPSX (MEBL 540.13) and ksealert (POL 668.03, 3:49 PM quote); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL fell a further 1.75% (294.99 → 289.83), a 9th straight down session on the FinCEN/UAE-branches overhang; OGDC −2.02% (290.69 → 284.81) led the index lower; USD/PKR SBP interbank close Rs 276.25, Mon 14 Dec 2026 (−Re 0.01 vs Fri 11 Dec Rs 276.26; SBP M2M 276.2542), per Business Recorder + ProPakistani (SBP daily table), verified 14 Dec 2026; gold & silver Mon 14 Dec 2026 closes (gold Rs 390,936, −4,600; silver Rs 4,751, −108; 10g gold Rs 335,164, 10g silver Rs 4,073; international gold $3,684/oz, −$46; international silver $42.73/oz) per APSGJA via Samaa + The Nation + Daily Pakistan + PakObserver, verified 14 Dec 2026; board/intraday quotes (Rs 403,600–406,200 Karachi/Rawalpindi board) are NOT the APSGJA close per #56 precedent; LOTCHEM still absent from the smartmoney.pk dividends table — held at Fri 27 Nov close Rs 25.21 · petrol Mon 14 Dec 2026 unchanged at Rs 313/L (OGRA notification 11 Dec, effective 12–14 Dec, per Dawn / Dunya News); no notification for 15 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (Monday electricity check already applied 14 Dec, NOTES #88: NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); solar legacy net-metering Rs 26 and 2026 net-billing Rs 11 stand (no reported official change) · petrol Tue 15 Dec 2026 (Rs 311/L, −Rs 2; diesel Rs 323, −Rs 5) per OGRA notification Mon 14 Dec 2026 via Dawn + Aaj English + ARY News, verified 14 Dec 2026 · PSX Tue 15 Dec 2026 close (KSE-100 170,163.52, −39.36, −0.02%) per Business Recorder + Mettis Global; all 17 PSX closes from the aistockguru.pk PSX table crawled after the close (each % change reconciles exactly against the repo Mon 14 Dec close; HUBC 209.96 spot-verified identical on NAFA, 15 Dec 3:49 PM); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL rose 0.52% (289.83 → 291.34), ending its 9-session losing streak on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.22, Tue 15 Dec 2026 (−Re 0.03 vs Mon 14 Dec Rs 276.25), per Business Recorder via Bloom Pakistan, verified 15 Dec 2026; gold & silver Tue 15 Dec 2026 closes (gold Rs 392,736, +1,800; silver Rs 4,751, unchanged; 10g gold Rs 336,707; international gold $3,702/oz) per APSGJA via ProPakistani + Dunya News + PakObserver, verified 15 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM still carried at Rs 25.21 (Fri 27 Nov close held — no newer published close) · petrol Tue 15 Dec 2026 unchanged at Rs 311/L (OGRA notification 14 Dec, effective 15 Dec, per Dunya News); no notification for 16 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); Tuesday is not a NEPRA-check day · PSX Wed 16 Dec 2026 close (KSE-100 169,811.19, −352.34, −0.21%) per Business Recorder + Investify; all 17 PSX closes from the smartmoney.pk dividends table crawled after the close (FFC 578.81 spot-verified identical on NAFA, 16 Dec 3:49 PM, LDCP matched repo Tue 15 Dec value; UBL 303.50 and EFERT 222.90 identical on ksealert); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); UBL rose 4.17% (291.34 → 303.50), a second straight up session after its 9-session losing streak on the FinCEN/UAE-branches overhang; USD/PKR SBP interbank close Rs 276.21, Wed 16 Dec 2026 (−Re 0.01 vs Tue 15 Dec Rs 276.22; SBP M2M 276.2131), per Business Recorder reporting + SBP mark-to-market table, verified 16 Dec 2026; gold & silver Wed 16 Dec 2026 closes (gold Rs 390,236, −2,500; silver Rs 4,714, −37; 10g gold Rs 334,564, 10g silver Rs 4,041; international gold $3,677/oz, −$25; international silver $42.36/oz, −$0.37) per APSGJA via Samaa + UrduPoint/APP + Mettis Global, verified 16 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM still carried at Rs 25.21 (Fri 27 Nov close held — no newer published close) · petrol Wed 16 Dec 2026 unchanged at Rs 311/L (diesel cut Rs 4 to Rs 319) per OGRA notification 15 Dec 2026 via Dawn + Geo News + Express Tribune, verified 16 Dec 2026; no notification for 17 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); Wednesday is not a NEPRA-check day · petrol Thu 17 Dec 2026 (Rs 306/L, −Rs 5; diesel Rs 315, −Rs 4) per OGRA notification Wed 16 Dec 2026 via Dawn + Geo News + Aaj English + Business Recorder + Express Tribune, verified 16 Dec 2026 · PSX Thu 17 Dec 2026 close (KSE-100 168,899.44, −911.74, −0.54%) per Business Recorder + Mettis Global; all 17 PSX closes from the smartmoney.pk dividends table crawled after the close and cross-checked identical against the aistockguru.pk PSX table (FFC 577.47, UBL 301.73, MCB 385.32, HBL 287.30, MEBL 540.29, HUBC 208.09, KAPCO 26.78, POL 670.15); yields recomputed on TTM cash DPS (MCB DPS 36.00 per #55, not the smartmoney 27.00); USD/PKR SBP interbank close Rs 276.20, Thu 17 Dec 2026 (−Re 0.01 vs Wed 16 Dec Rs 276.21), per Business Recorder, verified 17 Dec 2026; gold & silver Thu 17 Dec 2026 closes (gold Rs 390,236, unchanged; silver Rs 4,789, +75; 10g gold Rs 334,564, 10g silver Rs 4,105) per APSGJA via MM News + UrduPoint/APP + Mettis Global, verified 17 Dec 2026; board/intraday quotes are NOT the APSGJA close per #56 precedent; LOTCHEM still carried at Rs 25.21 (Fri 27 Nov close held — no newer published close in the dividends table) · petrol Thu 17 Dec 2026 unchanged at Rs 306/L (diesel Rs 315) per OGRA notification 16 Dec 2026 via Business Recorder + Geo News + The Nation, verified 17 Dec 2026; no notification for 18 Dec had appeared by run time (OGRA publishes the next-day sheet late evening), a later run may catch it · grid tariff unchanged at Rs 59.05/kWh (NEPRA QTA Rs1.1948 + FFCA Rs2.86/unit, Dec 2026–Feb 2027); Thursday is not a NEPRA-check day';
 
 export const MARKET_SNAPSHOT = {
-  kse100Index: 169811.19,
-  kse100ChangePts: -352.34,
-  kse100ChangePct: -0.21,
-  usdPkrInterbank: 276.21,
+  kse100Index: 168899.44,
+  kse100ChangePts: -911.74,
+  kse100ChangePct: -0.54,
+  usdPkrInterbank: 276.20,
   petrolPerLitre: 306, // OGRA daily pricing, effective 17 Dec 2026
   goldPerTolaPkr: 390236,
-  silverPerTolaPkr: 4714,
+  silverPerTolaPkr: 4789,
 };
 
 // ---------------------------------------------------------------------------
@@ -217,7 +217,7 @@ export const GOLD_YEAR_HISTORY: PricePoint[] = [
   { date: '2026-08-15', price: 459225 }, // Aug 2026 monthly average
   { date: '2026-09-15', price: 449235 }, // Sep 2026 monthly average
   { date: '2026-10-15', price: 426436 }, // Oct 2026 monthly average
-  { date: '2026-12-16', price: 390236 }, // Latest Sarafa close (= daily series)
+  { date: '2026-12-17', price: 390236 }, // Latest Sarafa close (= daily series)
 ];
 
 interface StockRawConfig {
@@ -241,8 +241,8 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'FFC',
     name: 'Fauji Fertilizer Company',
     sector: 'Fertilizer',
-    price: 578.81,
-    dividendYieldPct: 8.6,
+    price: 577.47,
+    dividendYieldPct: 8.7,
     payoutMonths: [3, 6, 9, 12],
     isShariah: true,
     grade: 'A',
@@ -250,13 +250,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Consistent quarterly dividend payer with low debt, guaranteed gas pricing framework, and resilient agricultural demand.',
     beginnerSummary:
       'Pakistan\'s largest urea manufacturer. Generates reliable, steady cash flows and pays chunky quarterly dividends.',
-    targetStreak: 3,
+    targetStreak: -1,
   },
   {
     ticker: 'HUBC',
     name: 'Hub Power Company',
     sector: 'Power Generation',
-    price: 208.99,
+    price: 208.09,
     dividendYieldPct: 9.6,
     payoutMonths: [2, 5, 8, 11],
     isShariah: true,
@@ -265,13 +265,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Largest independent power producer with dollar-indexed base capacity payments and high dividend payout ratio.',
     beginnerSummary:
       'Major electricity supplier with defensive government power contracts. Strong dividend yield distributed across 4 quarters.',
-    targetStreak: -3,
+    targetStreak: -4,
   },
   {
     ticker: 'EFERT',
     name: 'Engro Fertilizers',
     sector: 'Fertilizer',
-    price: 222.9,
+    price: 222.87,
     dividendYieldPct: 5.9,
     payoutMonths: [3, 6, 9, 11],
     isShariah: true,
@@ -280,14 +280,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Blue-chip fertilizer player with state-of-the-art plant efficiency and high free cash flow conversion.',
     beginnerSummary:
       'Part of the Engro conglomerate, renowned for paying nearly 100% of net profits out to shareholders as dividends.',
-    targetStreak: -1,
+    targetStreak: -2,
   },
   {
     ticker: 'MEBL',
     name: 'Meezan Bank',
     sector: 'Islamic Bank',
-    price: 538.19,
-    dividendYieldPct: 5.7,
+    price: 540.29,
+    dividendYieldPct: 5.6,
     payoutMonths: [2, 5, 8, 10],
     isShariah: true,
     grade: 'A',
@@ -295,14 +295,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Premier Islamic bank in Pakistan with the lowest cost of deposits (CASA > 85%) and robust asset quality.',
     beginnerSummary:
       'The gold standard of Shariah banking in Pakistan. High return on equity and compounding quarterly cash payouts.',
-    targetStreak: -1,
+    targetStreak: 1,
   },
   {
     ticker: 'POL',
     name: 'Pakistan Oilfields',
     sector: 'Oil & Gas Exploration',
-    price: 668.25,
-    dividendYieldPct: 15.0,
+    price: 670.15,
+    dividendYieldPct: 14.9,
     payoutMonths: [1, 9],
     isShariah: true,
     grade: 'A',
@@ -310,14 +310,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Zero debt balance sheet with high cash holdings and direct USD revenue hedge from international oil benchmarks.',
     beginnerSummary:
       'Explores and produces oil and gas. Because it has no debt and earns in dollars, it passes huge chunky payouts directly to investors.',
-    targetStreak: -1,
+    targetStreak: 1,
   },
   {
     ticker: 'OGDC',
     name: 'Oil & Gas Dev Co',
     sector: 'Oil & Gas Exploration',
-    price: 282.56,
-    dividendYieldPct: 6.5,
+    price: 280.46,
+    dividendYieldPct: 6.6,
     payoutMonths: [3, 6, 9, 11],
     isShariah: true,
     grade: 'A',
@@ -325,14 +325,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'State-backed national energy champion holding the largest hydrocarbon reserve base in Pakistan.',
     beginnerSummary:
       'The sovereign energy backbone of Pakistan. Regular quarterly dividends backed by state-owned exploration fields.',
-    targetStreak: -5,
+    targetStreak: -6,
   },
   {
     ticker: 'PPL',
     name: 'Pakistan Petroleum',
     sector: 'Oil & Gas Exploration',
-    price: 202.96,
-    dividendYieldPct: 5.9,
+    price: 200.7,
+    dividendYieldPct: 6.0,
     payoutMonths: [4, 10],
     isShariah: true,
     grade: 'A',
@@ -340,14 +340,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Pioneer of Sui gas field, expanding offshore and frontier exploration with healthy dividend history.',
     beginnerSummary:
       'Key domestic natural gas producer. Pays semi-annual dividends and provides long-term energy resource exposure.',
-    targetStreak: -8,
+    targetStreak: -9,
   },
   {
     ticker: 'BIPL',
     name: 'BankIslami Pakistan',
     sector: 'Islamic Bank',
-    price: 24.41,
-    dividendYieldPct: 11.3,
+    price: 24.06,
+    dividendYieldPct: 11.4,
     payoutMonths: [3, 8],
     isShariah: true,
     grade: 'A',
@@ -355,14 +355,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Rapidly growing Islamic commercial franchise with improving margins and clean loan book.',
     beginnerSummary:
       'Fast-expanding pure Islamic commercial bank offering an affordable share price and attractive dividend distribution.',
-    targetStreak: -3,
+    targetStreak: -4,
   },
   {
     ticker: 'MTL',
     name: 'Millat Tractors',
     sector: 'Auto Assembler',
-    price: 294.06,
-    dividendYieldPct: 7.1,
+    price: 292.55,
+    dividendYieldPct: 7.2,
     payoutMonths: [2, 10],
     isShariah: true,
     grade: 'A',
@@ -370,7 +370,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Dominant 70%+ market share in domestic agricultural tractors with unmatched brand moat and zero debt.',
     beginnerSummary:
       'Builds Massey Ferguson tractors essential to Pakistan\'s farming heartland. Highly cash-generative industrial leader.',
-    targetStreak: 1,
+    targetStreak: -1,
   },
 
   // Conventional Grade A (6 stocks)
@@ -378,8 +378,8 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'MCB',
     name: 'MCB Bank',
     sector: 'Commercial Bank',
-    price: 389.29,
-    dividendYieldPct: 9.2,
+    price: 385.32,
+    dividendYieldPct: 9.3,
     payoutMonths: [3, 6, 8, 11],
     isShariah: false,
     grade: 'A',
@@ -387,14 +387,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Consistently the most efficient conventional private bank with impeccable capital adequacy and discipline.',
     beginnerSummary:
       'One of the best-managed commercial banks in South Asia, famous for paying 4 solid quarterly dividends year after year.',
-    targetStreak: 1,
+    targetStreak: -1,
   },
   {
     ticker: 'UBL',
     name: 'United Bank',
     sector: 'Commercial Bank',
-    price: 303.5,
-    dividendYieldPct: 10.5,
+    price: 301.73,
+    dividendYieldPct: 10.6,
     payoutMonths: [2, 5, 8, 11],
     isShariah: false,
     grade: 'A',
@@ -402,14 +402,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Massive international presence, strong corporate deposit base, and exceptionally generous payout policy.',
     beginnerSummary:
       'Large commercial lender with top-tier dividend payout track record over the last two decades.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'HBL',
     name: 'Habib Bank',
     sector: 'Commercial Bank',
-    price: 287.86,
-    dividendYieldPct: 8.3,
+    price: 287.3,
+    dividendYieldPct: 8.4,
     payoutMonths: [3, 6, 8, 11],
     isShariah: false,
     grade: 'A',
@@ -417,13 +417,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Largest private banking network in Pakistan with unmatched branch coverage and retail liquidity.',
     beginnerSummary:
       'Pakistan\'s oldest and largest private bank by network size, delivering steady quarterly dividends to shareholders.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'BAHL',
     name: 'Bank AL Habib',
     sector: 'Commercial Bank',
-    price: 164.5,
+    price: 164,
     dividendYieldPct: 9.1,
     payoutMonths: [3, 8],
     isShariah: false,
@@ -432,13 +432,13 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Conservative trade-finance powerhouse with near-zero non-performing loan ratio and stable earnings.',
     beginnerSummary:
       'Trade finance specialist known for rock-solid risk management and dependable semi-annual cash dividends.',
-    targetStreak: 3,
+    targetStreak: -1,
   },
   {
     ticker: 'BAFL',
     name: 'Bank Alfalah',
     sector: 'Commercial Bank',
-    price: 58.28,
+    price: 58.5,
     dividendYieldPct: 10.3,
     payoutMonths: [3, 8, 10],
     isShariah: false,
@@ -447,14 +447,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Backed by Abu Dhabi Group, aggressive digital banking expansion and rising net interest margins.',
     beginnerSummary:
       'Progressive commercial bank with attractive valuation multiples and frequent interim dividend payouts.',
-    targetStreak: -1,
+    targetStreak: 1,
   },
   {
     ticker: 'INDU',
     name: 'Indus Motor Company',
     sector: 'Auto Assembler',
-    price: 1811.12,
-    dividendYieldPct: 11.0,
+    price: 1799.08,
+    dividendYieldPct: 11.1,
     payoutMonths: [2, 5, 9],
     isShariah: false,
     grade: 'A',
@@ -462,7 +462,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Exclusive manufacturer of Toyota in Pakistan with substantial cash balance and high pricing power.',
     beginnerSummary:
       'Toyota assembler with virtually negative net working capital and consistent payout of surplus treasury income.',
-    targetStreak: -5,
+    targetStreak: -6,
   },
 
   // Grade B & C Yield Traps (3 stocks)
@@ -470,8 +470,8 @@ const STOCK_CONFIGS: StockRawConfig[] = [
     ticker: 'NBP',
     name: 'National Bank of Pakistan',
     sector: 'Commercial Bank',
-    price: 179.09,
-    dividendYieldPct: 19.5,
+    price: 176.97,
+    dividendYieldPct: 19.8,
     payoutMonths: [3],
     isShariah: false,
     grade: 'C',
@@ -481,14 +481,14 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Extreme 20.2% yield is distorted by a one-off historical pension litigation payout resolution, not repeatable operational dividend earnings.',
     beginnerSummary:
       'State bank showing an alluring 20%+ yield, but this is a classic yield trap fueled by non-recurring legal resolution.',
-    targetStreak: 2,
+    targetStreak: -1,
   },
   {
     ticker: 'KAPCO',
     name: 'Kot Addu Power Company',
     sector: 'Power Generation',
-    price: 26.94,
-    dividendYieldPct: 11.1,
+    price: 26.78,
+    dividendYieldPct: 11.2,
     payoutMonths: [10],
     isShariah: true,
     grade: 'C',
@@ -498,7 +498,7 @@ const STOCK_CONFIGS: StockRawConfig[] = [
       'Power Purchase Agreement (PPA) expired / transitioning to competitive market, long-term operational cash flows and capacity payments uncertain.',
     beginnerSummary:
       'Historic high yielder whose multi-decade guaranteed power contract has expired. High current yield carries terminal risk.',
-    targetStreak: -1,
+    targetStreak: -2,
   },
   {
     ticker: 'LOTCHEM',
