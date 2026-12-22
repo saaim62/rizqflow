@@ -764,11 +764,14 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
     // The superseded 17 Dec petrol default heals to the new default
     const healedPrevPetrol12 = migrateStaleSeedValues({ petrolPricePerLitre: 306 });
     expect(healedPrevPetrol12.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
+    // The superseded 18–22 Dec petrol default heals to the new default
+    const healedPrevPetrol13 = migrateStaleSeedValues({ petrolPricePerLitre: 301 });
+    expect(healedPrevPetrol13.petrolPricePerLitre).toBe(DEFAULT_MARKET_RATES.petrolPricePerLitre);
   });
 
   it('returns default Pakistan economic defaults (Dec 2026)', () => {
     const rates = getDefaultMarketRates();
-    expect(rates.petrolPricePerLitre).toBe(301); // OGRA notification 21 Dec 2026, effective 22 Dec 2026
+    expect(rates.petrolPricePerLitre).toBe(302); // OGRA notification 22 Dec 2026, effective 23 Dec 2026
     expect(rates.goldPerTolaPkr).toBe(381636); // APSGJA Tue 22 Dec 2026 close, verified 22 Dec 2026
     expect(rates.usdToPkr).toBe(276.15); // SBP interbank close, 22 Dec 2026
     expect(rates.gridRatePerKwh).toBe(59.05); // 55 + NEPRA QTA Rs1.19 + FFCA Rs2.86/unit, Dec 2026–Feb 2027
