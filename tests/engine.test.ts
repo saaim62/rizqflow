@@ -97,35 +97,35 @@ describe('Streak Calculation Engine (src/lib/engine/streakEngine.ts)', () => {
 });
 
 describe('Market Data Layer (src/data/marketData.ts)', () => {
-  it('Gold 24k (30-day daily series): rose on Dec 23 to Rs 382,736, streak now +1 day, drawdown ~4.8% from the 30-day-window high Rs 401,936', () => {
+  it('Gold 24k (30-day daily series): rose on Dec 24 to Rs 387,136, streak now +2 days, drawdown ~3.7% from the 30-day-window high Rs 401,936', () => {
     const gold = METAL_ASSETS.find((m) => m.id === 'gold-24k');
     expect(gold).toBeDefined();
     if (!gold) return;
 
-    expect(gold.currentPrice).toBe(382736);
+    expect(gold.currentPrice).toBe(387136);
     expect(gold.history.length).toBe(30);
 
     const finalDay = gold.history[gold.history.length - 1];
     const prevDay = gold.history[gold.history.length - 2];
-    expect(finalDay.date).toBe('2026-12-23');
-    expect(finalDay.price).toBe(382736);
-    expect(prevDay.date).toBe('2026-12-22');
-    expect(prevDay.price).toBe(381636);
+    expect(finalDay.date).toBe('2026-12-24');
+    expect(finalDay.price).toBe(387136);
+    expect(prevDay.date).toBe('2026-12-23');
+    expect(prevDay.price).toBe(382736);
 
-    // Up Rs 1,100 on the final day
-    expect(gold.streak.changeToday).toBe(1100);
+    // Up Rs 4,400 on the final day
+    expect(gold.streak.changeToday).toBe(4400);
 
     // High of the 30-day window on Dec 5 at Rs 401,936 (NOT the all-time
     // peak — that is Rs 572,862 on 29 Jan 2026, see the year-history test)
     const peakPoint = gold.history.find((p) => p.date === '2026-12-05');
     expect(peakPoint?.price).toBe(401936);
 
-    // Up close after two down days starts a +1 streak
-    expect(gold.streak.currentStreak).toBe(1);
+    // Second straight up close extends the streak to +2
+    expect(gold.streak.currentStreak).toBe(2);
     expect(gold.streak.isSipDipZone).toBe(false);
 
-    // Drawdown from the 30-day-window high ~4.8%
-    expect(gold.streak.drawdownFromPeakPct).toBeCloseTo(-4.8, 1);
+    // Drawdown from the 30-day-window high ~3.7%
+    expect(gold.streak.drawdownFromPeakPct).toBeCloseTo(-3.7, 1);
   });
 
   it('Gold year history: spans a full year and carries the real all-time peak (Rs 572,862, 29 Jan 2026)', () => {
@@ -147,22 +147,22 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     expect(peak.date).toBe('2026-01-29');
 
     // Final point agrees with the daily series' latest close
-    expect(last.date).toBe('2026-12-23');
-    expect(last.price).toBe(382736);
+    expect(last.date).toBe('2026-12-24');
+    expect(last.price).toBe(387136);
 
-    // True drawdown from the all-time peak: about −33.2%
+    // True drawdown from the all-time peak: about −32.4%
     const drawdown = ((last.price - peak.price) / peak.price) * 100;
-    expect(drawdown).toBeCloseTo(-33.2, 1);
+    expect(drawdown).toBeCloseTo(-32.4, 1);
   });
 
-  it('Silver 24k: Dec 23 close at Rs 4,605, unchanged, streak 0', () => {
+  it('Silver 24k: Dec 24 close at Rs 4,725, up Rs 120, streak +1', () => {
     const silver = METAL_ASSETS.find((m) => m.id === 'silver-24k');
     expect(silver).toBeDefined();
     if (!silver) return;
 
-    expect(silver.currentPrice).toBe(4605);
+    expect(silver.currentPrice).toBe(4725);
     expect(silver.history.length).toBe(30);
-    expect(silver.streak.currentStreak).toBe(0);
+    expect(silver.streak.currentStreak).toBe(1);
     expect(silver.streak.isSipDipZone).toBe(false);
   });
 
@@ -184,12 +184,12 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // Check specific traps
     const nbp = PSX_STOCKS.find((s) => s.ticker === 'NBP');
     expect(nbp?.grade).toBe('C');
-    expect(nbp?.dividendYieldPct).toBe(20.0); // 23 Dec 2026: DPS 35.00 one-off special / price 174.92
+    expect(nbp?.dividendYieldPct).toBe(20.1); // 24 Dec 2026: DPS 35.00 one-off special / price 173.82
     expect(nbp?.trapWarning).toContain('pension litigation');
 
     const kapco = PSX_STOCKS.find((s) => s.ticker === 'KAPCO');
     expect(kapco?.grade).toBe('C');
-    expect(kapco?.dividendYieldPct).toBe(11.5); // 23 Dec 2026: DPS 3.00 / price 25.99
+    expect(kapco?.dividendYieldPct).toBe(11.6); // 24 Dec 2026: DPS 3.00 / price 25.83
     expect(kapco?.trapWarning).toContain('PPA');
 
     const lotchem = PSX_STOCKS.find((s) => s.ticker === 'LOTCHEM');
@@ -197,7 +197,7 @@ describe('Market Data Layer (src/data/marketData.ts)', () => {
     // trailing yield is ~25% — a cyclical PTA-PX peak artifact, not a payout
     // rate. That is a yield trap by definition.
     expect(lotchem?.grade).toBe('C');
-    expect(lotchem?.dividendYieldPct).toBe(25.8); // 23 Dec 2026: DPS 6.50 / price 25.21 (Fri 27 Nov close held)
+    expect(lotchem?.dividendYieldPct).toBe(25.8); // 24 Dec 2026: DPS 6.50 / price 25.21 (Fri 27 Nov close held)
     expect(lotchem?.trapWarning).toContain('PTA-PX');
   });
 
@@ -246,9 +246,9 @@ describe('Dividend Life Planner Engine (src/lib/engine/plannerEngine.ts)', () =>
     const plan = calculateLifePlan(profile);
 
     // Data-driven conventional basket (top-8 grade-A yields, equal weight)
-    // at 23 Dec 2026 prices blends to ~10.78% (POL 14.5, BIPL 11.5,
-    // INDU 11.1, UBL 10.7, BAFL 10.3, HUBC 9.6, MCB 9.4,
-    // BAHL 9.1; FFC 8.7 still out of the
+    // at 24 Dec 2026 prices blends to ~10.78% (POL 14.2, BIPL 11.5,
+    // INDU 11.1, UBL 10.9, BAFL 10.3, HUBC 9.6, MCB 9.4,
+    // BAHL 9.2; FFC 8.7 still out of the
     // top 8)
     expect(plan.blendedGrossYieldPct).toBeGreaterThanOrEqual(10.0);
     expect(plan.blendedGrossYieldPct).toBeLessThanOrEqual(10.9);
@@ -778,10 +778,10 @@ describe('Phase 3: Live & Custom Market Rates Layer', () => {
   it('returns default Pakistan economic defaults (Dec 2026)', () => {
     const rates = getDefaultMarketRates();
     expect(rates.petrolPricePerLitre).toBe(303); // OGRA notification 23 Dec 2026, effective 24 Dec 2026
-    expect(rates.goldPerTolaPkr).toBe(382736); // APSGJA Wed 23 Dec 2026 close, verified 23 Dec 2026
-    expect(rates.usdToPkr).toBe(276.15); // SBP interbank close, 22 Dec 2026
+    expect(rates.goldPerTolaPkr).toBe(387136); // APSGJA Thu 24 Dec 2026 close, verified 24 Dec 2026
+    expect(rates.usdToPkr).toBe(276.11); // SBP interbank close, 24 Dec 2026
     expect(rates.gridRatePerKwh).toBe(59.05); // 55 + NEPRA QTA Rs1.19 + FFCA Rs2.86/unit, Dec 2026–Feb 2027
-    expect(rates.kse100Index).toBe(167471);
+    expect(rates.kse100Index).toBe(167227);
     expect(rates.solarNetMeteringLegacyRate).toBe(26);
     expect(rates.solarNetBilling2026Rate).toBe(11);
   });
