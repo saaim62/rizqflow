@@ -1229,13 +1229,13 @@ describe('QA Edge Cases: Market Rates Live Overrides & Defaults Matrix', () => {
   it('verifies exact Dec 2026 Pakistan economic defaults benchmark rates', () => {
     const defaults = getDefaultMarketRates();
     expect(defaults.petrolPricePerLitre).toBe(305); // OGRA notification 24 Dec 2026, effective 25 Dec 2026
-    expect(defaults.goldPerTolaPkr).toBe(387136); // APSGJA Thu 24 Dec 2026 close, verified 24 Dec 2026
+    expect(defaults.goldPerTolaPkr).toBe(386136); // APSGJA Sat 26 Dec 2026 close, verified 26 Dec 2026
     expect(defaults.usdToPkr).toBe(276.11); // SBP interbank close, 24 Dec 2026
     expect(defaults.gridRatePerKwh).toBe(59.05); // 55 + NEPRA QTA Rs1.19 + FFCA Rs2.86/unit, Dec 2026–Feb 2027
     expect(defaults.kse100Index).toBe(167227);
     expect(defaults.solarNetMeteringLegacyRate).toBe(26);
     expect(defaults.solarNetBilling2026Rate).toBe(11);
-    expect(defaults.lastUpdated).toBe('2026-12-24');
+    expect(defaults.lastUpdated).toBe('2026-12-26');
   });
 
   it('applyRatesToProfile cleanly updates economic rates without modifying other profile fields', () => {
