@@ -157,8 +157,8 @@ export interface UserProfile {
   annualInflationPct: number;
   dividendGrowthPct: number;
   opportunityCostReturnPct: number; // Default 10% for car TCO
-  usdToPkr: number; // Default 276.11 (stamped 24 Dec 2026)
-  goldPerTolaPkr: number; // Default 386136 (stamped 26 Dec 2026)
+  usdToPkr: number; // Default 276.10 (stamped 28 Dec 2026)
+  goldPerTolaPkr: number; // Default 382536 (stamped 28 Dec 2026)
   petrolPricePerLitre: number; // Default 305 (OGRA, Dec 2026)
   gridRatePerKwh: number; // Default 59.05 (55 + NEPRA QTA Rs1.19 + FFCA Rs2.86, Dec 2026–Feb 2027)
   solarKw: number;
