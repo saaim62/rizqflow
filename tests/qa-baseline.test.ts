@@ -304,10 +304,18 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
   // membership unchanged; conventional top-8 blend 10.78% -> 10.79%,
   // membership unchanged) — again a data-driven move, no engine code
   // changed.
+  // Re-baselined 30 Dec 2026 (NOTES #109): finalReal +Rs 11, finalNominal
+  // +Rs 24, home shortfall −Rs 242 with the Shariah basket blend
+  // (8.78% -> 8.80%) after the 30 Dec yield refresh (HUBC 9.5 -> 9.6,
+  // MEBL 5.7 -> 5.6, POL 14.5 -> 14.4, OGDC 6.7 -> 6.8, PPL 6.0 -> 6.1,
+  // INDU 11.1 -> 11.0, NBP 20.5 -> 20.7, KAPCO 11.7 -> 11.6; Shariah top-8
+  // membership unchanged; conventional top-8 blend 10.79% -> 10.78%,
+  // membership unchanged) — again a data-driven move, no engine code
+  // changed.
   it('planner: exact audited headline outputs for the real fixture', () => {
     const plan = calculateLifePlan(fixture);
-    expect(plan.finalRealTodaysPkr).toBe(11464798);
-    expect(plan.finalNominalWealthPkr).toBe(26731771);
+    expect(plan.finalRealTodaysPkr).toBe(11464809);
+    expect(plan.finalNominalWealthPkr).toBe(26731795);
     expect(plan.safeMonthlyIncome4PctTodaysPkr).toBe(38216);
     expect(plan.emergencyFundTargetPkr).toBe(172648);
     expect(plan.initialMonthlyNetDividendPkr).toBe(0);
@@ -317,6 +325,6 @@ describe('Golden Fixture Baseline Verification (owner portfolio, 22 Nov 2026)', 
     expect(debt.shortfallPkr).toBe(0);
     expect(home.funded).toBe(false);
     expect(home.inflatedCostPkr).toBe(20407334);
-    expect(home.shortfallPkr).toBe(14663217);
+    expect(home.shortfallPkr).toBe(14662975);
   });
 });
