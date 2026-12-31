@@ -4,7 +4,7 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
 
 /**
  * Pakistan economic defaults — seeded reference values (see DATA_AS_OF in
- * src/data/marketData.ts for the per-field dates; market data 30 Dec 2026,
+ * src/data/marketData.ts for the per-field dates; market data 31 Dec 2026,
  * grid tariff 14 Dec 2026).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
@@ -12,10 +12,10 @@ export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
   goldPerTolaPkr: 378536,
   usdToPkr: 276.06,
   gridRatePerKwh: 59.05,
-  kse100Index: 167061,
+  kse100Index: 168255,
   solarNetMeteringLegacyRate: 26,
   solarNetBilling2026Rate: 11,
-  lastUpdated: '2026-12-30',
+  lastUpdated: '2026-12-31',
 };
 
 // ---------------------------------------------------------------------------
