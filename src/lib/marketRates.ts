@@ -4,15 +4,15 @@ const STORAGE_KEY = 'rizqflow_custom_market_rates';
 
 /**
  * Pakistan economic defaults — seeded reference values (see DATA_AS_OF in
- * src/data/marketData.ts for the per-field dates; petrol 1 Jan 2027, market data 31 Dec 2026,
+ * src/data/marketData.ts for the per-field dates; petrol 1 Jan 2027, market data 1 Jan 2027,
  * grid tariff 14 Dec 2026).
  */
 export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
   petrolPricePerLitre: 308,
-  goldPerTolaPkr: 378536,
-  usdToPkr: 276.06,
+  goldPerTolaPkr: 380136,
+  usdToPkr: 276.05,
   gridRatePerKwh: 59.05,
-  kse100Index: 168255,
+  kse100Index: 168813,
   solarNetMeteringLegacyRate: 26,
   solarNetBilling2026Rate: 11,
   lastUpdated: '2027-01-01',
@@ -26,8 +26,8 @@ export const DEFAULT_MARKET_RATES: MarketRatesConfig = {
 // ---------------------------------------------------------------------------
 const STALE_SEED_VALUES: Partial<Record<keyof MarketRatesConfig, number[]>> = {
   petrolPricePerLitre: [265, 322, 319, 318, 314, 313, 312, 310, 311, 315, 306, 301, 302, 303, 305],
-  goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936, 391536, 387436, 401936, 399336, 400536, 398436, 400636, 389136, 395536, 390936, 392736, 390236, 387336, 388236, 387536, 381636, 382736, 387136, 386136, 382536, 384436],
-  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36, 276.35, 276.32, 276.31, 276.30, 276.27, 276.26, 276.25, 276.22, 276.21, 276.20, 276.17, 276.16, 276.15, 276.11, 276.10, 276.07],
+  goldPerTolaPkr: [385000, 379836, 376336, 384136, 385436, 373936, 378636, 390136, 387836, 388836, 386936, 384936, 391536, 387436, 401936, 399336, 400536, 398436, 400636, 389136, 395536, 390936, 392736, 390236, 387336, 388236, 387536, 381636, 382736, 387136, 386136, 382536, 384436, 378536],
+  usdToPkr: [276.28, 276.51, 276.47, 276.46, 276.45, 276.42, 276.41, 276.40, 276.37, 276.36, 276.35, 276.32, 276.31, 276.30, 276.27, 276.26, 276.25, 276.22, 276.21, 276.20, 276.17, 276.16, 276.15, 276.11, 276.10, 276.07, 276.06],
   gridRatePerKwh: [55, 56.19],
 };
 
